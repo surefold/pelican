@@ -3,7 +3,7 @@ plugins {
     `java-gradle-plugin`
     // The same two the library modules are held to, with the same
     // configuration — a build of its own should not mean standards of its own.
-    id("com.diffplug.spotless") version "8.11.0"
+    id("com.diffplug.spotless") version "8.12.0"
     id("dev.detekt") version "2.0.0-alpha.6"
     // The Plugin Portal is where `plugins { id(...) }` resolves from without a
     // `pluginManagement` block, so the plugin goes to both it and Central.
@@ -12,7 +12,7 @@ plugins {
     id("com.vanniktech.maven.publish") version "0.37.0"
     // The same tag this repository's other build reads. An included build is
     // still the same working tree, so both land on the same version.
-    id("pl.allegro.tech.build.axion-release") version "1.21.4"
+    id("pl.allegro.tech.build.axion-release") version "1.21.5"
 }
 
 scmVersion {
