@@ -11,6 +11,7 @@ import dev.surefold.pelican.JsonValue
 import dev.surefold.pelican.emptyJsonObj
 import dev.surefold.pelican.jsonArr
 import dev.surefold.pelican.jsonObj
+import dev.surefold.pelican.jsonStrings
 import dev.surefold.pelican.mcp.McpDispatch
 import dev.surefold.pelican.mcp.McpOptions
 import dev.surefold.pelican.mcp.ToolResult
@@ -22,24 +23,10 @@ import dev.surefold.pelican.spi.classifyError
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.CompletionStage
 
-/**
- * The revision of the Model Context Protocol this speaks, and the one
- * `initialize` answers with unless the client asked for another it understands.
- *
- * `2025-11-25` is `LATEST_PROTOCOL_VERSION` in the official Kotlin SDK
- * (`io.modelcontextprotocol:kotlin-sdk:0.15.0`), which is what pins it: a
- * revision no client library on the other end supports is a number in a
- * handshake and nothing more.
- */
-const val MCP_PROTOCOL_VERSION: String = "2025-11-25"
+/** The latest MCP revision this server speaks, and the fallback `initialize` answers with. */
+const val MCP_PROTOCOL_VERSION: String = "2026-07-28"
 
-/**
- * The revisions `initialize` will agree to rather than answer past. `tools`,
- * `tools/list` and `tools/call` say the same thing in both, which is all this
- * serves; a client asking for anything else is told which revision this speaks
- * and decides for itself whether to go on.
- */
-private val SUPPORTED_REVISIONS = setOf(MCP_PROTOCOL_VERSION, "2025-06-18")
+internal val SUPPORTED_VERSIONS: List<String> = listOf(MCP_PROTOCOL_VERSION, "2025-11-25", "2025-06-18")
 
 /**
  * A service as an MCP server: one JSON-RPC message in, the one to send back.
@@ -48,7 +35,11 @@ private val SUPPORTED_REVISIONS = setOf(MCP_PROTOCOL_VERSION, "2025-06-18")
  * HTTP, and both are a handful of lines because everything that decides what a
  * tool call *does* already lives in [McpDispatch].
  */
-class McpServer internal constructor(private val api: Api, private val dispatch: McpDispatch) {
+class McpServer internal constructor(
+    private val api: Api,
+    private val dispatch: McpDispatch,
+    private val options: McpOptions = mcpOptions(),
+) {
 
     /**
      * The answer to one message, or null where the message was a notification —
@@ -85,21 +76,45 @@ class McpServer internal constructor(private val api: Api, private val dispatch:
         return when (method) {
             "initialize" -> completed(reply(id, initialize(params)))
 
-            "tools/list" -> completed(reply(id, jsonObj { put("tools", jsonArr(dispatch.tools.map { it.toJson() })) }))
-
-            "tools/call" -> call(id, params)
-
             // Cheap, and the one way a client can tell a live session from one
             // whose process is still running with nothing behind it.
             "ping" -> completed(reply(id, emptyJsonObj))
+
+            else -> dispatchModernOrLegacy(id, method, params)
+        }
+    }
+
+    private fun dispatchModernOrLegacy(id: JsonValue, method: String, params: JsonObj): CompletionStage<String?> {
+        val meta = params["_meta"] as? JsonObj
+        val rawVersion = meta?.get(META_PROTOCOL_VERSION)
+        val metaVersion = when (rawVersion) {
+            null -> null
+
+            is JsonStr -> rawVersion.value
+
+            else -> return completed(
+                failure(id, INVALID_PARAMS, "`params._meta[\"$META_PROTOCOL_VERSION\"]` must be a string."),
+            )
+        }
+        if (metaVersion != null && metaVersion !in SUPPORTED_VERSIONS) {
+            return completed(unsupportedVersion(id, metaVersion))
+        }
+        val modern = metaVersion != null
+
+        return when (method) {
+            "server/discover" -> completed(reply(id, discover()))
+
+            "tools/list" -> completed(reply(id, toolsList(modern)))
+
+            "tools/call" -> call(id, params, modern)
 
             else -> completed(
                 failure(
                     id,
                     METHOD_NOT_FOUND,
-                    "'$method' is not something this serves. It answers initialize, tools/list, " +
-                        "tools/call and ping: an endpoint description says what a tool is, and " +
-                        "resources, prompts and sampling are not that.",
+                    "'$method' is not something this serves. It answers server/discover, initialize, " +
+                        "tools/list, tools/call and ping: an endpoint description says what a tool is, " +
+                        "and resources, prompts and sampling are not that.",
                 ),
             )
         }
@@ -113,25 +128,61 @@ class McpServer internal constructor(private val api: Api, private val dispatch:
     private fun initialize(params: JsonObj): JsonObj {
         val asked = (params["protocolVersion"] as? JsonStr)?.value
         return jsonObj {
-            "protocolVersion" to (asked?.takeIf { it in SUPPORTED_REVISIONS } ?: MCP_PROTOCOL_VERSION)
-            put("capabilities", jsonObj { put("tools", jsonObj { "listChanged" to false }) })
-            put(
-                "serverInfo",
-                jsonObj {
-                    "name" to api.title
-                    "version" to api.version
-                },
-            )
+            "protocolVersion" to (asked?.takeIf { it in SUPPORTED_VERSIONS } ?: MCP_PROTOCOL_VERSION)
+            put("capabilities", capabilities())
+            put("serverInfo", serverInfo())
         }
     }
 
-    private fun call(id: JsonValue, params: JsonObj): CompletionStage<String?> {
+    private fun discover(): JsonObj = jsonObj {
+        "resultType" to RESULT_COMPLETE
+        put("supportedVersions", jsonStrings(SUPPORTED_VERSIONS))
+        put("capabilities", capabilities())
+        "ttlMs" to options.ttlMs
+        "cacheScope" to options.cacheScope
+        put("_meta", serverInfoMeta())
+    }
+
+    private fun toolsList(modern: Boolean): JsonObj = jsonObj {
+        put("tools", jsonArr(dispatch.tools.map { it.toJson() }))
+        if (modern) {
+            "resultType" to RESULT_COMPLETE
+            "ttlMs" to options.ttlMs
+            "cacheScope" to options.cacheScope
+            put("_meta", serverInfoMeta())
+        }
+    }
+
+    private fun capabilities(): JsonObj = jsonObj {
+        put("tools", jsonObj { "listChanged" to false })
+    }
+
+    private fun serverInfo(): JsonObj = jsonObj {
+        "name" to api.title
+        "version" to api.version
+    }
+
+    private fun serverInfoMeta(): JsonObj = jsonObj {
+        put(META_SERVER_INFO, serverInfo())
+    }
+
+    private fun callResult(result: ToolResult, modern: Boolean): JsonObj =
+        if (!modern) {
+            result.toJson()
+        } else {
+            result.toJson() + jsonObj {
+                "resultType" to RESULT_COMPLETE
+                put("_meta", serverInfoMeta())
+            }
+        }
+
+    private fun call(id: JsonValue, params: JsonObj, modern: Boolean): CompletionStage<String?> {
         val name = (params["name"] as? JsonStr)?.value ?: return completed(
             failure(id, INVALID_PARAMS, "tools/call takes the tool's name as `params.name`."),
         )
         val arguments = params["arguments"] as? JsonObj ?: emptyJsonObj
         return invoke(name, arguments).handle { result, thrown ->
-            if (thrown == null) reply(id, result.toJson()) else threw(id, name, thrown)
+            if (thrown == null) reply(id, callResult(result, modern)) else threw(id, name, thrown, modern)
         }
     }
 
@@ -163,10 +214,10 @@ class McpServer internal constructor(private val api: Api, private val dispatch:
      * so counting it as a refused *request* would put a status on a meter that
      * no caller was ever sent.
      */
-    private fun threw(id: JsonValue, tool: String, thrown: Throwable): String {
+    private fun threw(id: JsonValue, tool: String, thrown: Throwable, modern: Boolean): String {
         val rendered = classifyError(thrown, api)
         val unexpected = rendered.unexpected
-            ?: return reply(id, ToolResult(described(rendered.error), isError = true).toJson())
+            ?: return reply(id, callResult(ToolResult(described(rendered.error), isError = true), modern))
 
         val reference = checkNotNull(rendered.reference) { "an unexpected failure with no reference" }
         // Core has no logger to fall back on, so where no hook is set the
@@ -184,7 +235,7 @@ class McpServer internal constructor(private val api: Api, private val dispatch:
  * and the protocol all come from the one [Api], so a tool this lists is a tool
  * it can run.
  */
-fun Api.mcpServer(options: McpOptions = mcpOptions()): McpServer = McpServer(this, mcpDispatch(options))
+fun Api.mcpServer(options: McpOptions = mcpOptions()): McpServer = McpServer(this, mcpDispatch(options), options)
 
 /**
  * One tool result as `tools/call` publishes it: the text every client reads,
@@ -216,8 +267,8 @@ private fun reply(id: JsonValue, result: JsonObj): String = jsonObj {
     put("result", result)
 }.render()
 
-/** A JSON-RPC error message. Internal because the HTTP half answers a 405 with one. */
-internal fun failure(id: JsonValue, code: Int, message: String): String = jsonObj {
+/** A JSON-RPC error message. Internal because the HTTP half answers errors with one. */
+internal fun failure(id: JsonValue, code: Int, message: String, data: JsonObj? = null): String = jsonObj {
     "jsonrpc" to JSONRPC_VERSION
     put("id", id)
     put(
@@ -225,18 +276,33 @@ internal fun failure(id: JsonValue, code: Int, message: String): String = jsonOb
         jsonObj {
             "code" to code
             "message" to message
+            put("data", data)
         },
     )
 }.render()
 
+internal fun unsupportedVersion(id: JsonValue, requested: String): String = failure(
+    id,
+    UNSUPPORTED_PROTOCOL_VERSION,
+    "UnsupportedProtocolVersion: '$requested' is not supported.",
+    jsonObj {
+        put("supported", jsonStrings(SUPPORTED_VERSIONS))
+        "requested" to requested
+    },
+)
+
 private fun completed(message: String?): CompletionStage<String?> = CompletableFuture.completedStage(message)
 
 private const val JSONRPC_VERSION = "2.0"
+private const val RESULT_COMPLETE = "complete"
+internal const val META_PROTOCOL_VERSION = "io.modelcontextprotocol/protocolVersion"
+private const val META_SERVER_INFO = "io.modelcontextprotocol/serverInfo"
 
-// The codes JSON-RPC 2.0 reserves, which are the ones a client's own error
+// The codes JSON-RPC 2.0 and MCP 2.0 reserve, which are the ones a client's own error
 // handling is written against.
 internal const val PARSE_ERROR = -32700
 internal const val INVALID_REQUEST = -32600
 internal const val METHOD_NOT_FOUND = -32601
 internal const val INVALID_PARAMS = -32602
 internal const val INTERNAL_ERROR = -32603
+internal const val UNSUPPORTED_PROTOCOL_VERSION = -32022

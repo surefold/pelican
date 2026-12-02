@@ -17,6 +17,7 @@ import dev.surefold.pelican.div
 import dev.surefold.pelican.endpoint
 import dev.surefold.pelican.errorJson
 import dev.surefold.pelican.jackson.JacksonCodecs
+import dev.surefold.pelican.mcp.mcpOptions
 import dev.surefold.pelican.ok
 import dev.surefold.pelican.orFail
 import dev.surefold.pelican.parseJson
@@ -247,5 +248,106 @@ class ProtocolTest {
     @Test
     fun `ping is answered, so a client can tell a live session from a dead one`() {
         service().mcpServer().answering(request(8, "ping")).result() shouldBe JsonObj(emptyMap())
+    }
+
+    @Test
+    fun `protocol version is 2026-07-28 and initialize still agrees to legacy revisions`() {
+        MCP_PROTOCOL_VERSION shouldBe "2026-07-28"
+        for (legacy in listOf("2025-11-25", "2025-06-18")) {
+            val result = service().mcpServer()
+                .answering(request(1, "initialize", """{"protocolVersion":"$legacy"}"""))
+                .result()
+            result["protocolVersion"] shouldBe JsonStr(legacy)
+        }
+    }
+
+    @Test
+    fun `server discover returns complete result, supported versions, capabilities, caching hints, and serverInfo`() {
+        val result = service().mcpServer().answering(
+            request(1, "server/discover", """{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28"}}"""),
+        ).result()
+
+        result["resultType"] shouldBe JsonStr("complete")
+        (result["supportedVersions"] as JsonArr).items shouldContainExactly
+            listOf(JsonStr("2026-07-28"), JsonStr("2025-11-25"), JsonStr("2025-06-18"))
+        ((result["capabilities"] as JsonObj)["tools"] as JsonObj)["listChanged"] shouldBe JsonBool(false)
+        result["ttlMs"] shouldBe JsonNum(3_600_000L)
+        result["cacheScope"] shouldBe JsonStr("public")
+        val serverInfo = (result["_meta"] as JsonObj)["io.modelcontextprotocol/serverInfo"] as JsonObj
+        serverInfo["name"] shouldBe JsonStr("Orders")
+        serverInfo["version"] shouldBe JsonStr("2.0.0")
+    }
+
+    @Test
+    fun `server discover and modern tools list reflect custom caching options`() {
+        val server = service().mcpServer(
+            mcpOptions {
+                ttlMs = 60_000L
+                cacheScope = "private"
+            },
+        )
+        val meta = """{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28"}}"""
+        val discover = server.answering(request(1, "server/discover", meta)).result()
+        discover["ttlMs"] shouldBe JsonNum(60_000L)
+        discover["cacheScope"] shouldBe JsonStr("private")
+
+        val listed = server.answering(request(2, "tools/list", meta)).result()
+        listed["resultType"] shouldBe JsonStr("complete")
+        listed["ttlMs"] shouldBe JsonNum(60_000L)
+        listed["cacheScope"] shouldBe JsonStr("private")
+        val serverInfo = (listed["_meta"] as JsonObj)["io.modelcontextprotocol/serverInfo"] as JsonObj
+        serverInfo["name"] shouldBe JsonStr("Orders")
+    }
+
+    @Test
+    fun `legacy tools list omits modern resultType, caching hints, and serverInfo`() {
+        val listed = service().mcpServer().answering(request(2, "tools/list")).result()
+
+        listed["resultType"].shouldBeNull()
+        listed["ttlMs"].shouldBeNull()
+        listed["cacheScope"].shouldBeNull()
+        listed["_meta"].shouldBeNull()
+    }
+
+    @Test
+    fun `modern tools call includes resultType and serverInfo on success and declared failure`() {
+        val server = service().mcpServer()
+        val okResult = server.answering(
+            request(
+                3,
+                "tools/call",
+                """{"name":"getOrder","arguments":{"userId":7},""" +
+                    """"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28"}}""",
+            ),
+        ).result()
+        okResult["resultType"] shouldBe JsonStr("complete")
+        ((okResult["_meta"] as JsonObj)["io.modelcontextprotocol/serverInfo"] as JsonObj)["name"] shouldBe
+            JsonStr("Orders")
+
+        val errResult = server.answering(
+            request(
+                4,
+                "tools/call",
+                """{"name":"getOrder","arguments":{"userId":0},""" +
+                    """"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28"}}""",
+            ),
+        ).result()
+        errResult["isError"] shouldBe JsonBool(true)
+        errResult["resultType"] shouldBe JsonStr("complete")
+        ((errResult["_meta"] as JsonObj)["io.modelcontextprotocol/serverInfo"] as JsonObj)["name"] shouldBe
+            JsonStr("Orders")
+    }
+
+    @Test
+    fun `unsupported modern protocol version returns -32022 with supported and requested versions`() {
+        val error = service().mcpServer().answering(
+            request(1, "tools/list", """{"_meta":{"io.modelcontextprotocol/protocolVersion":"2099-01-01"}}"""),
+        ).failure()
+
+        error["code"] shouldBe JsonNum(-32022)
+        val data = error["data"] as JsonObj
+        (data["supported"] as JsonArr).items shouldContainExactly
+            listOf(JsonStr("2026-07-28"), JsonStr("2025-11-25"), JsonStr("2025-06-18"))
+        data["requested"] shouldBe JsonStr("2099-01-01")
     }
 }

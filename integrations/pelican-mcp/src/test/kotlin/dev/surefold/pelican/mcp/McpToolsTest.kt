@@ -17,6 +17,7 @@ import dev.surefold.pelican.jsonBody
 import dev.surefold.pelican.or
 import dev.surefold.pelican.pathParam
 import dev.surefold.pelican.queryParam
+import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.assertions.withClue
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.nulls.shouldBeNull
@@ -164,6 +165,23 @@ class McpToolsTest {
         withClue("two declared successes are two shapes, and there is one outputSchema to publish") {
             toolsFor(submitOrder).single().outputSchema.shouldBeNull()
         }
+    }
+
+    @Test
+    fun `mcpOptions defaults caching hints and refuses invalid values`() {
+        val defaults = mcpOptions()
+        defaults.ttlMs shouldBe 3_600_000L
+        defaults.cacheScope shouldBe "public"
+
+        val custom = mcpOptions {
+            ttlMs = 0L
+            cacheScope = "private"
+        }
+        custom.ttlMs shouldBe 0L
+        custom.cacheScope shouldBe "private"
+
+        shouldThrow<IllegalArgumentException> { mcpOptions { ttlMs = -1L } }
+        shouldThrow<IllegalArgumentException> { mcpOptions { cacheScope = "shared" } }
     }
 }
 

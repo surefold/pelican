@@ -117,4 +117,23 @@ class StdioTest {
         val result = (parseJson(output.toString(Charsets.UTF_8).trim()) as JsonObj)["result"] as JsonObj
         (result["tools"] as JsonArr).items shouldHaveSize 0
     }
+
+    @Test
+    fun `modern stateless session discovers, lists and calls without initialize`() {
+        val meta = """"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28"}"""
+        val answers = session(
+            """{"jsonrpc":"2.0","id":1,"method":"server/discover","params":{$meta}}""",
+            """{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{$meta}}""",
+            """{"jsonrpc":"2.0","id":3,"method":"tools/call",""" +
+                """"params":{"name":"getOrder","arguments":{"userId":7},$meta}}""",
+        )
+
+        answers shouldHaveSize 3
+        (answers[0]["result"] as JsonObj)["resultType"] shouldBe JsonStr("complete")
+        (answers[1]["result"] as JsonObj)["resultType"] shouldBe JsonStr("complete")
+        val callResult = answers[2]["result"] as JsonObj
+        callResult["resultType"] shouldBe JsonStr("complete")
+        val content = (callResult["content"] as JsonArr).items.single() as JsonObj
+        content["text"] shouldBe JsonStr("""{"id":7,"item":"a-widget"}""")
+    }
 }

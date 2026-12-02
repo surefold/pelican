@@ -11,15 +11,21 @@ public final class dev/surefold/pelican/mcp/McpDispatchKt {
 
 public final class dev/surefold/pelican/mcp/McpOptions {
 	public fun <init> ()V
+	public final fun getCacheScope ()Ljava/lang/String;
 	public final fun getHeaders ()Ljava/util/Map;
 	public final fun getInclude ()Lkotlin/jvm/functions/Function1;
+	public final fun getTtlMs ()J
 }
 
 public final class dev/surefold/pelican/mcp/McpOptionsBuilder {
+	public final fun getCacheScope ()Ljava/lang/String;
 	public final fun getHeaders ()Ljava/util/Map;
 	public final fun getInclude ()Lkotlin/jvm/functions/Function1;
+	public final fun getTtlMs ()J
+	public final fun setCacheScope (Ljava/lang/String;)V
 	public final fun setHeaders (Ljava/util/Map;)V
 	public final fun setInclude (Lkotlin/jvm/functions/Function1;)V
+	public final fun setTtlMs (J)V
 }
 
 public final class dev/surefold/pelican/mcp/McpTool {
