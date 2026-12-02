@@ -57,7 +57,14 @@ class McpResponseHeadersTest {
     }
 
     @ParameterizedTest(name = "{0} {1}")
-    @CsvSource("jetty, POST, 200", "jetty, GET, 405", "pekko, POST, 200", "pekko, GET, 405")
+    @CsvSource(
+        "jetty, POST, 200",
+        "jetty, GET, 405",
+        "jetty, DELETE, 405",
+        "pekko, POST, 200",
+        "pekko, GET, 405",
+        "pekko, DELETE, 405",
+    )
     fun `the MCP handler's answers carry the policy`(server: String, method: String, status: Int) {
         val baseUrl = if (server == "jetty") jetty.baseUrl else pekko.baseUrl
         val body = if (method == "POST") HttpRequest.BodyPublishers.ofString(TOOLS_LIST)

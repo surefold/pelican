@@ -24,7 +24,7 @@ import java.nio.ByteBuffer
 import java.util.concurrent.TimeUnit
 
 /**
- * The tools as a handler, and nothing else: it passes on every request but a POST or GET at [path].
+ * The tools as a handler, and nothing else: it passes on every request but a POST, GET, or DELETE at [path].
  * The server is built here so that an endpoint MCP cannot carry is refused at startup, not on the first call.
  */
 fun Api.mcpHandler(options: McpOptions = mcpOptions(), path: String = MCP_PATH): Handler {
@@ -32,7 +32,8 @@ fun Api.mcpHandler(options: McpOptions = mcpOptions(), path: String = MCP_PATH):
     val wanted = path.trim('/')
     return Handler.Sequence(
         McpPost(server, wanted, strictBodyTimeoutMillis).onlyFor(Method.POST),
-        McpGet(wanted).onlyFor(Method.GET),
+        McpNotAllowed(wanted).onlyFor(Method.GET),
+        McpNotAllowed(wanted).onlyFor(Method.DELETE),
     ).withResponseHeaders(this)
 }
 
@@ -57,10 +58,11 @@ private class McpPost(
 
     override fun handle(request: Request, response: Response, callback: Callback): Boolean {
         if (Request.getPathInContext(request).trim('/') != wanted) return false
+        val headers = request.headers.associate { it.name to it.value }
         Content.Source.asStringAsync(request, Charsets.UTF_8)
             // The API's own wait for a strict body, as on Pekko: a JSON-RPC message is one like any other.
             .orTimeout(timeoutMillis, TimeUnit.MILLISECONDS)
-            .thenCompose(server::post)
+            .thenCompose { body -> server.post(body, headers) }
             .whenComplete { answer, failure ->
                 if (failure != null) callback.failed(failure) else answer.writeTo(response, callback)
             }
@@ -68,7 +70,7 @@ private class McpPost(
     }
 }
 
-private class McpGet(private val wanted: String) : Handler.Abstract.NonBlocking() {
+private class McpNotAllowed(private val wanted: String) : Handler.Abstract.NonBlocking() {
 
     override fun handle(request: Request, response: Response, callback: Callback): Boolean {
         if (Request.getPathInContext(request).trim('/') != wanted) return false

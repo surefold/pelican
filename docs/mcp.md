@@ -220,21 +220,36 @@ requirements.
 
 ## Serving them
 
-`pelican-mcp-server` speaks JSON-RPC 2.0 at MCP protocol revision
-`2025-11-25` (`MCP_PROTOCOL_VERSION`). It answers `initialize`, `tools/list`,
-`tools/call` and `ping`; notifications such as `notifications/initialized` are
-accepted and get no answer.
+`pelican-mcp-server` speaks JSON-RPC 2.0 as a dual-era MCP server at protocol
+revision `2026-07-28` (`MCP_PROTOCOL_VERSION`, on `main`, not yet in a release),
+while continuing to answer legacy `2025-11-25` and `2025-06-18` clients. A
+request carrying `params._meta["io.modelcontextprotocol/protocolVersion"]` is
+handled as modern (`2026-07-28`); requests without it (and `initialize` /
+`ping`) follow legacy semantics. Notifications such as
+`notifications/initialized` are accepted and get no answer.
 
-- **`initialize`** answers `2025-11-25`, or `2025-06-18` where the client asked
-  for that one; a client asking for any other revision is answered with
-  `2025-11-25`. `capabilities` is `{"tools": {"listChanged": false}}`, and
-  `serverInfo` is the API's `title` and `version`.
+- **`server/discover`** answers `resultType: "complete"`,
+  `supportedVersions: ["2026-07-28", "2025-11-25", "2025-06-18"]`,
+  `capabilities: {"tools": {"listChanged": false}}`, `ttlMs`, `cacheScope`, and
+  `_meta["io.modelcontextprotocol/serverInfo"]` (`name` and `version` from the
+  API).
+- **`initialize`** (legacy) answers the requested revision when it is in
+  `["2026-07-28", "2025-11-25", "2025-06-18"]`, otherwise `2026-07-28`.
+  `capabilities` is `{"tools": {"listChanged": false}}`, and `serverInfo` is
+  the API's `title` and `version`.
 - **`tools/list`** answers every included tool as `McpTool.toJson()` writes
   it: `name`, `title` and `description` where present, `inputSchema`, and
-  `outputSchema` where there is one. The golden above is that output.
+  `outputSchema` where there is one. The golden above is that output. Modern
+  requests also receive `resultType: "complete"`, `ttlMs`, `cacheScope`, and
+  `_meta["io.modelcontextprotocol/serverInfo"]`.
 - **`tools/call`** answers `{"content": [{"type": "text", "text": ...}],
   "structuredContent": ..., "isError": ...}`, with `structuredContent` left out
-  where the `ToolResult` has none.
+  where the `ToolResult` has none. Modern requests also receive
+  `resultType: "complete"` and `_meta["io.modelcontextprotocol/serverInfo"]`.
+- **Caching hints** on `server/discover` and modern `tools/list` default to
+  `ttlMs = 3_600_000L` (1 hour) and `cacheScope = "public"`, and can be
+  configured on `mcpOptions { ttlMs = ...; cacheScope = "private" }`. `ttlMs`
+  must be `>= 0` and `cacheScope` must be `"public"` or `"private"`.
 - **A failure the handler did not declare.** One the HTTP side would also
   answer with a described status (an `ApiException` thrown by a filter or a
   handler, a decode failure) is a result carrying `isError` and the text
@@ -245,11 +260,14 @@ accepted and get no answer.
   sent only where the API sets `exposeInternalErrors`. The API's
   `refusals(...)` renderer does not apply: a tool result is the same whichever
   envelope the HTTP side uses.
-- **Protocol errors** use the JSON-RPC codes: `-32700` for a message that is
-  not JSON, `-32600` for a batch (one message is answered with one), a request
-  with no `method`, or a GET over HTTP; `-32601` for any other method,
-  including `resources/list` and `prompts/list`; `-32602` for a `tools/call`
-  with no `params.name`.
+- **Protocol errors** use the JSON-RPC and MCP 2.0 codes: `-32700` for a
+  message that is not JSON, `-32600` for a batch (one message is answered with
+  one), a request with no `method`, or a `GET` / `DELETE` over HTTP; `-32601`
+  for any other method, including `resources/list` and `prompts/list`; `-32602`
+  for a `tools/call` with no `params.name`; `-32022`
+  (`UnsupportedProtocolVersion`, with `data.supported` and `data.requested`) for
+  an unsupported modern protocol version; and `-32020` (`HeaderMismatch`) when
+  HTTP routing headers disagree with the JSON-RPC body.
 
 Incoming messages are parsed by the API's own codec (`api.codecs.readTree`),
 so its depth and size limits apply to them.
@@ -272,7 +290,19 @@ session over two in-memory streams is a test.
 **Over HTTP**, on the port the endpoints are already served from. This is the
 request/response half of Streamable HTTP: a POST carrying one JSON-RPC message
 is answered `200` with one `application/json` message, or `202` with no body
-for a notification. On Pekko:
+for a notification. On modern (`2026-07-28`) HTTP requests, the server validates
+the mirrored routing headers case-insensitively against the body:
+
+- `MCP-Protocol-Version` must match `params._meta["io.modelcontextprotocol/protocolVersion"]`
+- `Mcp-Method` must match `method`
+- `Mcp-Name` must match `params.name` on `tools/call`, decoding `=?base64?...?=`
+  sentinels (UTF-8) before comparison
+
+Missing, malformed, or mismatched headers return HTTP `400` with JSON-RPC
+`-32020`; an unsupported modern protocol version returns HTTP `400` with
+`-32022`; an unknown method in modern mode returns HTTP `404` with `-32601`.
+
+On Pekko:
 
 ```kotlin
 import dev.surefold.pelican.pekko.mcp.routeWithMcp
@@ -303,7 +333,10 @@ service that serves endpoints alone never compiles the protocol in.
 Jetty), then:
 
 ```
-curl -s localhost:8080/mcp -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+curl -s localhost:8080/mcp \
+  -H 'MCP-Protocol-Version: 2026-07-28' \
+  -H 'Mcp-Method: tools/list' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28"}}}'
 ```
 
 ### No SDK, and what is not served
@@ -313,16 +346,14 @@ compiles against `ktor-server-core` even for stdio, and its HTTP transport
 mounts on a Ktor `Route`. Taking it would put a Ktor server, a Ktor client and
 kotlinx.serialization behind `mcpServe` on a Pekko or Jetty service. Core
 already has the JSON tree the protocol needs, and each module's
-`NoOtherDependenciesTest` asserts its runtime classpath holds nothing else. The
-revision is the SDK's `LATEST_PROTOCOL_VERSION` (as of `kotlin-sdk` 0.15.0), so
-the number in the handshake is one a client library supports.
+`NoOtherDependenciesTest` asserts its runtime classpath holds nothing else.
 
 - **No resources, prompts, sampling or elicitation.** An endpoint description
   says what a tool is; it does not say what any of those are.
 - **No server-initiated stream and no session.** A POST is never answered with
-  an event stream, no `Mcp-Session-Id` is issued, and a GET to the endpoint is
-  answered `405` with a JSON-RPC error saying what the endpoint does take.
-  Other methods are not matched by the MCP route or handler.
+  an event stream, no `Mcp-Session-Id` is issued, and a `GET` or `DELETE` to
+  the endpoint is answered `405` with a JSON-RPC error saying what the endpoint
+  does take. Other methods are not matched by the MCP route or handler.
 - **No auth of its own.** The endpoint is mounted beside the API, and access to
   it is whatever the service puts in front of it. The credential the *tools*
   send is `mcpOptions { headers = ... }`, above.
