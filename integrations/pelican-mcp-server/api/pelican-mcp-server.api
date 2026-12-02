@@ -2,6 +2,7 @@ public final class dev/surefold/pelican/mcp/server/HttpKt {
 	public static final field MCP_PATH Ljava/lang/String;
 	public static final fun mcpMethodNotAllowed ()Ldev/surefold/pelican/mcp/server/McpHttpResponse;
 	public static final fun post (Ldev/surefold/pelican/mcp/server/McpServer;Ljava/lang/String;)Ljava/util/concurrent/CompletionStage;
+	public static final fun post (Ldev/surefold/pelican/mcp/server/McpServer;Ljava/lang/String;Ljava/util/Map;)Ljava/util/concurrent/CompletionStage;
 }
 
 public final class dev/surefold/pelican/mcp/server/McpHttpResponse {

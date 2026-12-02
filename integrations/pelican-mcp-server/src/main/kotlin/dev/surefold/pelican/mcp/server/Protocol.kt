@@ -46,18 +46,22 @@ class McpServer internal constructor(
      * which JSON-RPC answers with silence.
      */
     fun handle(message: String): CompletionStage<String?> {
-        // The service's own codec, not core's reader: this is the one place a
-        // message arrives from somewhere nobody vouched for, and a JSON library
-        // brings limits — a depth, a document size — that core's has none of.
         val parsed = try {
-            api.codecs.readTree(message)
+            parse(message)
         } catch (e: BodyDecodeFailure) {
             return completed(failure(JsonNull, PARSE_ERROR, "The message is not JSON: ${e.message}"))
         }
         return answer(parsed)
     }
 
-    private fun answer(parsed: JsonValue): CompletionStage<String?> {
+    /**
+     * The service's own codec, not core's reader: this is the one place a
+     * message arrives from somewhere nobody vouched for, and a JSON library
+     * brings limits — a depth, a document size — that core's has none of.
+     */
+    internal fun parse(message: String): JsonValue = api.codecs.readTree(message)
+
+    internal fun answer(parsed: JsonValue): CompletionStage<String?> {
         val request = parsed as? JsonObj ?: return completed(
             failure(
                 JsonNull,
@@ -305,4 +309,8 @@ internal const val INVALID_REQUEST = -32600
 internal const val METHOD_NOT_FOUND = -32601
 internal const val INVALID_PARAMS = -32602
 internal const val INTERNAL_ERROR = -32603
+internal const val HEADER_MISMATCH = -32020
 internal const val UNSUPPORTED_PROTOCOL_VERSION = -32022
+
+internal val LEGACY_VERSIONS: Set<String> = setOf("2025-11-25", "2025-06-18")
+internal val KNOWN_METHODS: Set<String> = setOf("server/discover", "initialize", "tools/list", "tools/call", "ping")
