@@ -37,6 +37,7 @@ fun Api.mcpRoutes(options: McpOptions = mcpOptions(), path: String = MCP_PATH): 
     return listOf(
         Directives.post { at(wanted) { postRoute(server, timeout) } },
         Directives.get { at(wanted) { Directives.complete(response(mcpMethodNotAllowed())) } },
+        Directives.delete { at(wanted) { Directives.complete(response(mcpMethodNotAllowed())) } },
     ).map { it.withResponseHeaders(this) }
 }
 
@@ -62,8 +63,11 @@ private fun at(wanted: String, inner: () -> Route): Route = Directives.extractRe
 }
 
 private fun postRoute(server: McpServer, timeout: Duration): Route =
-    Directives.extractStrictEntity(timeout) { strict ->
-        Directives.completeWithFuture(server.post(strict.data.utf8String()).thenApply(::response))
+    Directives.extractRequest { req ->
+        val headers = req.headers.associate { it.name() to it.value() }
+        Directives.extractStrictEntity(timeout) { strict ->
+            Directives.completeWithFuture(server.post(strict.data.utf8String(), headers).thenApply(::response))
+        }
     }
 
 private fun response(answer: McpHttpResponse): HttpResponse {

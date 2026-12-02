@@ -72,10 +72,17 @@ class McpServedAsPekkoServesTest {
             """{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"getWidget","arguments":{"widgetId":3}}}"""
     }
 
-    private fun ask(baseUrl: String, method: String, path: String, body: String? = null): Seen {
+    private fun ask(
+        baseUrl: String,
+        method: String,
+        path: String,
+        body: String? = null,
+        headers: Map<String, String> = emptyMap(),
+    ): Seen {
         val publisher = body?.let { HttpRequest.BodyPublishers.ofString(it) } ?: HttpRequest.BodyPublishers.noBody()
-        val request = HttpRequest.newBuilder(URI.create(baseUrl + path)).method(method, publisher).build()
-        val res = client.send(request, HttpResponse.BodyHandlers.ofString())
+        val builder = HttpRequest.newBuilder(URI.create(baseUrl + path)).method(method, publisher)
+        headers.forEach { (name, value) -> builder.header(name, value) }
+        val res = client.send(builder.build(), HttpResponse.BodyHandlers.ofString())
         val header = { name: String -> res.headers().firstValue(name).orElse(null) }
         return Seen(res.statusCode(), header("Content-Type"), header("Allow"), res.body())
     }
@@ -94,6 +101,7 @@ class McpServedAsPekkoServesTest {
     @ParameterizedTest(name = "{0} {1}")
     @CsvSource(
         "GET, /mcp",
+        "DELETE, /mcp",
         "GET, /widgets/3",
         "GET, /nobody/described/this",
         "PUT, /mcp",
@@ -120,16 +128,47 @@ class McpServedAsPekkoServesTest {
     }
 
     @Test
-    fun `a get is told what the endpoint answers rather than left to a 404`() {
-        val seen = ask(jetty.baseUrl, "GET", "/mcp")
+    fun `modern stateless requests forward headers and answer as on pekko`() {
+        val meta = """"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28"}"""
+        val discover = """{"jsonrpc":"2.0","id":1,"method":"server/discover","params":{$meta}}"""
+        val modernCall =
+            """{"jsonrpc":"2.0","id":2,"method":"tools/call",""" +
+                """"params":{"name":"getWidget","arguments":{"widgetId":3},$meta}}"""
 
-        seen.status shouldBe 405
-        (((parseJson(seen.body) as JsonObj)["error"] as JsonObj)["message"] as JsonStr).value shouldContain "POST"
+        val discoverHeaders = mapOf("MCP-Protocol-Version" to "2026-07-28", "Mcp-Method" to "server/discover")
+        val jettyDiscover = ask(jetty.baseUrl, "POST", "/mcp", discover, discoverHeaders)
+        jettyDiscover shouldBe ask(pekko.baseUrl, "POST", "/mcp", discover, discoverHeaders)
+        jettyDiscover.status shouldBe 200
+        jettyDiscover.result()["resultType"] shouldBe JsonStr("complete")
+
+        val callHeaders = mapOf(
+            "MCP-Protocol-Version" to "2026-07-28",
+            "Mcp-Method" to "tools/call",
+            "Mcp-Name" to "getWidget",
+        )
+        val jettyCall = ask(jetty.baseUrl, "POST", "/mcp", modernCall, callHeaders)
+        jettyCall shouldBe ask(pekko.baseUrl, "POST", "/mcp", modernCall, callHeaders)
+        jettyCall.status shouldBe 200
+        jettyCall.result()["resultType"] shouldBe JsonStr("complete")
+
+        val badHeaders = mapOf("MCP-Protocol-Version" to "2026-07-28", "Mcp-Method" to "tools/list")
+        val jettyBad = ask(jetty.baseUrl, "POST", "/mcp", discover, badHeaders)
+        jettyBad shouldBe ask(pekko.baseUrl, "POST", "/mcp", discover, badHeaders)
+        jettyBad.status shouldBe 400
+    }
+
+    @Test
+    fun `a get or delete is told what the endpoint answers rather than left to a 404`() {
+        for (method in listOf("GET", "DELETE")) {
+            val seen = ask(jetty.baseUrl, method, "/mcp")
+            seen.status shouldBe 405
+            (((parseJson(seen.body) as JsonObj)["error"] as JsonObj)["message"] as JsonStr).value shouldContain "POST"
+        }
     }
 
     @Test
     fun `a verb nobody takes lists the api's and the tools' methods`() {
-        ask(jetty.baseUrl, "PUT", "/mcp").allow shouldBe "GET, POST"
+        ask(jetty.baseUrl, "PUT", "/mcp").allow shouldBe "GET, POST, DELETE"
     }
 
     @Test

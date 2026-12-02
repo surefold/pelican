@@ -37,14 +37,16 @@ class McpOverHttpTest {
 
     private val http: HttpClient = HttpClient.newHttpClient()
 
-    private fun post(message: String): HttpResponse<String> = http.send(
-        HttpRequest.newBuilder(URI.create("${server.baseUrl}/mcp"))
+    private fun post(message: String, headers: Map<String, String> = emptyMap()): HttpResponse<String> {
+        val builder = HttpRequest.newBuilder(URI.create("${server.baseUrl}/mcp"))
             .header("Content-Type", "application/json")
             .header("Accept", "application/json, text/event-stream")
-            .POST(HttpRequest.BodyPublishers.ofString(message))
-            .build(),
-        HttpResponse.BodyHandlers.ofString(),
-    )
+        headers.forEach { (name, value) -> builder.header(name, value) }
+        return http.send(
+            builder.POST(HttpRequest.BodyPublishers.ofString(message)).build(),
+            HttpResponse.BodyHandlers.ofString(),
+        )
+    }
 
     private fun HttpResponse<String>.result(): JsonObj {
         statusCode() shouldBe 200
@@ -87,6 +89,30 @@ class McpOverHttpTest {
     }
 
     @Test
+    fun `modern stateless MCP 2_0 session discovers, lists, and calls without initialize`() {
+        val meta = """"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28"}"""
+
+        val discover = post(
+            """{"jsonrpc":"2.0","id":1,"method":"server/discover","params":{$meta}}""",
+            mapOf("MCP-Protocol-Version" to "2026-07-28", "Mcp-Method" to "server/discover"),
+        ).result()
+        discover["resultType"] shouldBe JsonStr("complete")
+
+        val listed = post(
+            """{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{$meta}}""",
+            mapOf("MCP-Protocol-Version" to "2026-07-28", "Mcp-Method" to "tools/list"),
+        ).result()
+        listed["resultType"] shouldBe JsonStr("complete")
+
+        val called = post(
+            """{"jsonrpc":"2.0","id":3,"method":"tools/call",""" +
+                """"params":{"name":"getUser","arguments":{"userId":1},$meta}}""",
+            mapOf("MCP-Protocol-Version" to "2026-07-28", "Mcp-Method" to "tools/call", "Mcp-Name" to "getUser"),
+        ).result()
+        called["resultType"] shouldBe JsonStr("complete")
+    }
+
+    @Test
     fun `a declared failure is something the model can act on`() {
         val called = post(
             """{"jsonrpc":"2.0","id":4,"method":"tools/call",""" +
@@ -111,13 +137,16 @@ class McpOverHttpTest {
     }
 
     @Test
-    fun `a GET is answered with what the endpoint does take`() {
-        val answer = http.send(
-            HttpRequest.newBuilder(URI.create("${server.baseUrl}/mcp")).GET().build(),
-            HttpResponse.BodyHandlers.ofString(),
-        )
-
-        answer.statusCode() shouldBe 405
-        answer.body() shouldContain "POST"
+    fun `a GET or DELETE is answered with what the endpoint does take`() {
+        for (method in listOf("GET", "DELETE")) {
+            val answer = http.send(
+                HttpRequest.newBuilder(URI.create("${server.baseUrl}/mcp"))
+                    .method(method, HttpRequest.BodyPublishers.noBody())
+                    .build(),
+                HttpResponse.BodyHandlers.ofString(),
+            )
+            answer.statusCode() shouldBe 405
+            answer.body() shouldContain "POST"
+        }
     }
 }
