@@ -68,7 +68,20 @@ class McpOptions internal constructor(
      * these tools.
      */
     val headers: Map<String, String> = emptyMap(),
-)
+
+    /** Caching TTL in milliseconds for `server/discover` and modern `tools/list`; must be `>= 0`. */
+    val ttlMs: Long = DEFAULT_TTL_MS,
+
+    /** Caching scope for `server/discover` and modern `tools/list`: `"public"` or `"private"`. */
+    val cacheScope: String = DEFAULT_CACHE_SCOPE,
+) {
+    init {
+        require(ttlMs >= 0L) { "ttlMs must be >= 0, got $ttlMs." }
+        require(cacheScope == "public" || cacheScope == "private") {
+            "cacheScope must be \"public\" or \"private\", got \"$cacheScope\"."
+        }
+    }
+}
 
 /**
  * What a model is told about, and the defaults above where the block says
@@ -82,8 +95,15 @@ class McpOptionsBuilder internal constructor() {
 
     var include: (Endpoint<*, *>) -> Boolean = { !it.hidden }
     var headers: Map<String, String> = emptyMap()
+    var ttlMs: Long = DEFAULT_TTL_MS
+    var cacheScope: String = DEFAULT_CACHE_SCOPE
 
-    internal fun build(): McpOptions = McpOptions(include = include, headers = headers)
+    internal fun build(): McpOptions = McpOptions(
+        include = include,
+        headers = headers,
+        ttlMs = ttlMs,
+        cacheScope = cacheScope,
+    )
 }
 
 /**
@@ -264,3 +284,5 @@ private fun JsonObj.definitions(): JsonObj = this[DEFS] as? JsonObj ?: emptyJson
 
 private const val BODY = "body"
 private const val DEFS = "\$defs"
+private const val DEFAULT_TTL_MS = 3_600_000L
+private const val DEFAULT_CACHE_SCOPE = "public"
