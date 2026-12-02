@@ -24,7 +24,7 @@ dependencies {
     implementation(platform("org.apache.pekko:pekko-bom_2.13:2.0.0"))
     implementation("org.apache.pekko:pekko-actor-typed_2.13")
     implementation("org.apache.pekko:pekko-stream_2.13")
-    implementation("org.apache.pekko:pekko-http_2.13:2.0.0")
+    implementation("org.apache.pekko:pekko-http_2.13:2.0.1")
     // Pekko's own logging at the slf4j API `pelican-pekko` writes to.
     runtimeOnly("org.apache.pekko:pekko-slf4j_2.13")
     // The third server: `OnGannet`, Gannet, run by the same parity suites.
