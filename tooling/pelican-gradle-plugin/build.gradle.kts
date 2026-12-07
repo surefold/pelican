@@ -4,7 +4,7 @@ plugins {
     // The same two the library modules are held to, with the same
     // configuration — a build of its own should not mean standards of its own.
     id("com.diffplug.spotless") version "8.12.0"
-    id("dev.detekt") version "2.0.0-alpha.6"
+    id("dev.detekt") version "2.0.0-alpha.7"
     // The Plugin Portal is where `plugins { id(...) }` resolves from without a
     // `pluginManagement` block, so the plugin goes to both it and Central.
     id("com.gradle.plugin-publish") version "2.2.1"
