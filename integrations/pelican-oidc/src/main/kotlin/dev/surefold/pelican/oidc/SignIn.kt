@@ -49,7 +49,7 @@ class SignIn internal constructor(
     private val callbackUrl: String,
     sessionKey: ByteArray,
     private val scopes: List<String>,
-    private val afterSignOut: String,
+    afterSignOut: String,
 ) {
     private val idTokens = provider.forAudience(clientId)
     private val encrypter = DirectEncrypter(sessionKey)

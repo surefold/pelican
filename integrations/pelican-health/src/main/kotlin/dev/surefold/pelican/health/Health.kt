@@ -97,7 +97,7 @@ internal class Registered(
 class Health internal constructor(
     prefix: String?,
     private val detail: Boolean,
-    private val liveChecks: List<Registered>,
+    liveChecks: List<Registered>,
     readyChecks: List<Registered>,
 ) {
     private val liveProbe = Probe(prefix, "live")

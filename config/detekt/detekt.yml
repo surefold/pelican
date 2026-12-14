@@ -126,6 +126,14 @@ style:
     # inputs. Six of them is a six-input endpoint.
     maxDestructuringEntries: 6
 
+  # detekt 2.0.0-alpha.8 turned these two on by default. Off, as they were
+  # before it, until turning them on is a change of its own: the first finds 278
+  # strings to rewrite, the second reads `Future.get(timeout, unit)` as a map.
+  StringShouldBeRawString:
+    active: false
+  ExplicitCollectionElementAccessMethod:
+    active: false
+
   # ---------------------------------------------------------------- functional
   #
   # The rules below are off in detekt's defaults and on here. They are what
@@ -137,15 +145,7 @@ style:
   VarCouldBeVal:
     active: true
     ignoreLateinitVar: false
-  UnnecessaryLet:
-    active: true
-  UnnecessaryApply:
-    active: true
-  UnnecessaryFilter:
-    active: true
   CollapsibleIfStatements:
-    active: true
-  UseIfEmptyOrIfBlank:
     active: true
   ForbiddenMethodCall:
     # detekt 2 resolves the Kotlin stdlib again, so the mutable-collection ban
@@ -196,3 +196,15 @@ potential-bugs:
     # formatted their own numbers with `"%8.0f".format(...)`. They are a JMH
     # harness now and format nothing.
     excludes: ['**/test/**', '**/scala3Test/**']
+
+# detekt 2.0.0-alpha.8 moved these from `style` to `standard-library`; they are
+# the functional rules `style` describes.
+standard-library:
+  UnnecessaryLet:
+    active: true
+  UnnecessaryApply:
+    active: true
+  UnnecessaryFilter:
+    active: true
+  UseIfEmptyOrIfBlank:
+    active: true
