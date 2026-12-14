@@ -13,7 +13,7 @@ it, test it and generate its client from that one description.
 [![Maven Central](https://img.shields.io/maven-central/v/dev.surefold/pelican-core?label=Maven%20Central&color=blue)](https://central.sonatype.com/artifact/dev.surefold/pelican-core)
 [![build](https://github.com/surefold/pelican/actions/workflows/build.yml/badge.svg)](https://github.com/surefold/pelican/actions/workflows/build.yml)
 [![coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsurefold%2Fpelican%2Fbadges%2Fcoverage.json)](https://github.com/surefold/pelican/actions/workflows/build.yml)
-[![Kotlin 2.4.20](https://img.shields.io/badge/kotlin-2.4.20-7f52ff)](docs/reference.md#versions)
+[![Kotlin 2.5.0](https://img.shields.io/badge/kotlin-2.5.0-7f52ff)](docs/reference.md#versions)
 [![Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 
 [Getting started](#getting-started) · [Cookbook](docs/cookbook.md) ·

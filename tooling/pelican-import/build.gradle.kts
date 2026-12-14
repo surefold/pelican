@@ -22,5 +22,5 @@ dependencies {
 
     // A generated Jetty stub is compiled against the module it imports, by the compiler itself.
     testImplementation(project(":pelican-jetty"))
-    testImplementation("org.jetbrains.kotlin:kotlin-compiler-embeddable:2.4.21")
+    testImplementation("org.jetbrains.kotlin:kotlin-compiler-embeddable:2.5.0")
 }

@@ -6923,8 +6923,8 @@ place they are recorded.
 
 ## Versions
 
-What 2.1.1 is built with. `main` builds with the same versions, plus the
-library only its unreleased modules use:
+What 2.1.1 is built with. `main` builds with the same versions except Kotlin,
+which is 2.5.0 there, plus the library only its unreleased modules use:
 
 | | 2.1.1 |
 |---|---|
