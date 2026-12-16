@@ -8,7 +8,7 @@ Approved by the owner 2026-11-02. Provenance, baseline and independent-review no
 safe, idempotent, request content required.
 
 ## Not doing
-No Doorlist routes, no cache-key or CDN behaviour, no `GET`-to-`QUERY` rewriting, no server-side response caching, no `Accept-Query` response header (RFC 10008 section 3) or advertising of
+No application routes, no cache-key or CDN behaviour, no `GET`-to-`QUERY` rewriting, no server-side response caching, no `Accept-Query` response header (RFC 10008 section 3) or advertising of
 supported query media types,
 no stable release. MCP tool annotations: Pelican derives none today (no read-only or idempotent hints exist), so
 there is nothing to mark; a `QUERY` endpoint derives a tool exactly as a `POST` does.
@@ -40,7 +40,7 @@ val search = endpoint(jsonBody<Filter>()) {
 
 ## Why this shape
 Reusing the route/endpoint machinery means every interpreter, the in-memory client and the typed client work
-without a second path. The alternative of a Doorlist-side adapter is rejected by the Doorlist packet. `x-query` in
+without a second path. The alternative of an application-side adapter is rejected. `x-query` in
 3.1 keeps the default document valid; the alternative (throw unless 3.2) would break docs for any API on defaults.
 
 ## Stack

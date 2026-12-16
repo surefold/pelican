@@ -6,10 +6,9 @@ Builds on [0002](0002-mcp-tools-from-descriptions.md) and 0093 (who may call).
 
 `/mcp` has "no auth of its own" (`docs/mcp.md`). The credential a tool call sends is `mcpOptions { headers }`, one map
 fixed when the server is built, and a dispatched call's `Params` has no request behind it, so an endpoint declaring
-`authenticatedBy(...)` is never given a caller and every model acts as the one service key. Doorlist needs each call
-to run as the person its bearer token names, through the same `authenticatedBy` and `requires` as HTTP, and plans a
-Jetty `Handler` in front of `/mcp` plus a per-call header hook to get there (dependencies.md item 13, Doorlist spec
-0028). It also wants `Idempotency-Key` derived per call, since a model must not invent one. And a client deciding
+`authenticatedBy(...)` is never given a caller and every model acts as the one service key. A service needs each call
+to run as the person its bearer token names, through the same `authenticatedBy` and `requires` as HTTP, and today needs a
+Jetty `Handler` in front of `/mcp` plus a per-call header hook to get there. It also wants `Idempotency-Key` derived per call, since a model must not invent one. And a client deciding
 whether to ask a person before a call reads MCP's tool annotations, which Pelican does not emit (item 14).
 
 ## Not doing
@@ -78,7 +77,7 @@ Recommended: A.
 ## Open questions
 
 1. **Anonymous `tools/list`?** Recommended: yes, every included tool, as now: it says what exists, not who may run
-   it, and Doorlist answers it anonymously. A per-caller list is a later option.
+   it, and services commonly answer it anonymously. A per-caller list is a later option.
 2. **A required header the function might not supply:** the build-time refusal cannot see inside a function.
    Recommended: the function declares the names it supplies (`headers(names = setOf("Idempotency-Key")) { ... }`),
    and a call where it then returns none is a 500, a bug in the service.

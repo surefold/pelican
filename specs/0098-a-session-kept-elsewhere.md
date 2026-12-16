@@ -10,13 +10,13 @@ expiry itself, `rotate`s, and resolves a token to a `Principal` with the roles a
 `docs/auth.md` says "Pelican is adding a `SessionResolver`" for the cookie, CSRF and per-endpoint permission. 0093
 decided that `Authenticator` already is that resolver, and 0094 designs a `SessionStore` where Pelican mints the id
 and the store keeps a hash and is `touch`ed. Surefold's store fits neither half: it mints its own tokens and has no
-`touch`. Doorlist, on Pelican 1.2.0, hand-rolls all of it: `SessionAuthenticator` reads `__Host-dl_staff`, compares
+`touch`. A service on Pelican 1.2.0 hand-rolls all of it: an `Authenticator` reads a `__Host-` cookie, compares
 an `X-CSRF-Token` with a secret from the session row, checks `Origin` against a list, and every handler that rotates
-writes its own `Set-Cookie` (dependencies.md item 5).
+writes its own `Set-Cookie`.
 
 ## Not doing
 
-- **Login, TOTP, step-up.** The service's. Doorlist's second-step gate stays an `Authenticator` wrapping this one.
+- **Login, TOTP, step-up.** The service's. A second-step gate stays an `Authenticator` wrapping this one.
 - **The Surefold adapter.** `surefold-pelican-sessions` lives in Surefold, as `surefold-pelican-idempotency` does
   (Surefold spec 0230). Pelican depends on no Surefold module; `surefold-auth` stays free of HTTP.
 - **Rotation on a timer.** A handler rotates after sign-in and after a privilege change, as Surefold's docs say.
@@ -56,8 +56,8 @@ setCookies(sessions.rotate(this))                          // in a handler: the 
 ## Why this shape
 
 The store mints the token because Surefold's does, and a port Surefold cannot implement is no port. For CSRF, option
-A is a synchronizer token: a secret per session, kept in the store, handed to the page by an endpoint. It is what
-Doorlist does, but needs a column Surefold's `surefold_sessions` lacks and a fetch after every rotation. Option B,
+A is a synchronizer token: a secret per session, kept in the store, handed to the page by an endpoint. It is common,
+but needs a column Surefold's `surefold_sessions` lacks and a fetch after every rotation. Option B,
 the signed double-submit, stores nothing, and the HMAC binds the token to one session, so a cookie planted from a
 sibling subdomain cannot match (and `__Host-` stops it being planted). Recommended: B, layered on 0094's `Origin`
 check, not replacing it.
@@ -87,7 +87,7 @@ check, not replacing it.
    that replaces 0094's store entry, so 0094's record stays as decided.
 2. **Is the CSRF token on by default?** 0094 makes the `Origin` check implied. Recommended: the token is opt-in with
    `csrfKey`; without a key, `Origin` alone, as 0094 decided.
-3. **Should `resolve` see the request?** Doorlist's stream check reads a session without sliding it. Recommended: no;
-   a service needing that binds a second `Authenticator` over its own store call, as Doorlist does today.
+3. **Should `resolve` see the request?** A stream check may read a session without sliding it. Recommended: no;
+   a service needing that binds a second `Authenticator` over its own store call.
 4. **Permissions in the requirement array** could surprise a reader expecting OAuth scopes. Recommended: emit them,
    since 3.1 names exactly this use, and keep the sentence.

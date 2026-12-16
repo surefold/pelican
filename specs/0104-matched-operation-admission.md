@@ -4,7 +4,7 @@ Approved under delegated root technical review on 30 October 2026, after the all
 Root reviewed initial draft `5c04a618` and compatibility refinement `c05eb2f`; the initial five-entry stack is
 expanded to the approved entries below. This is delegated review, not a claim of human editing. Each revised
 entry waits for this approved spec on main and successful main CI before implementation.
-Source: main `ac81a0f15e5c1abd231ae87ff5e3bb36f6e7b3f8`, published 1.2.0; Doorlist I01 reserves this need.
+Source: main `ac81a0f15e5c1abd231ae87ff5e3bb36f6e7b3f8`, published 1.2.0.
 
 ## Problem
 
@@ -111,7 +111,7 @@ hook; reuse native response/refusal handling and keep host decisions in the serv
       Private identity sentinels distinguish default native owned construction from explicit custom callbacks.
       Admitted custom callbacks and docs composition stay rejected before callback/resources; preserve every existing
       JVM/default-mask descriptor and absent-hook path. Combined MCP/docs construction rejects admission first; MCP stays
-      unsupported; standalone docsHandler is unchanged. Document any required Doorlist custom/docs adoption tail in
+      unsupported; standalone docsHandler is unchanged. Document any required custom/docs adoption tail in
       `docs/reference.md`; add no HTTP/2 transport or dependency.
       New tests in `backends/jetty/pelican-jetty/src/test/kotlin/io/github/matthewjones372/pelican/jetty/`:
       `AdmissionJettyTest.kt`, `AdmissionJettyExecutionTest.kt`, `AdmissionJettyCleanupTest.kt`.

@@ -7,14 +7,14 @@ Baseline main125b074ac4372be73ef38278f64863698f51d0de; number0105 rechecked free
 ## Problem
 Public Api.toHandler + Jetty Server/ServerConnector + PELICAN_URI_COMPLIANCE/Unanswered already supports
 manual composition; standalone Api.docsHandler also works. No missing interpreter or universal API need is claimed.
-Doorlist's admitted native endpoints need existing edge/limit/static/docs wrappers while retaining PelicanServer
+An application's admitted native endpoints need existing edge/limit/static/docs wrappers while retaining PelicanServer
 and Pelican's internal pool/connector policy. Manual ownership would require a separately reviewed graph-handle
 migration across production/fixtures; explicit Api.start callbacks and handlerWithDocs currently reject admission.
 
 ## Not doing
 Host/auth policy, a second router/Api, new dependencies/executors/transports, HTTP/2 configuration, MCP admission,
 changes to old custom callback/docs guards or old lifecycle behavior, broader core streamed-input ownership fixes,
-traffic telemetry, Doorlist wiring/pins, publication or a stable release. Decoration is trusted application composition.
+traffic telemetry, application wiring/pins, publication or a stable release. Decoration is trusted application composition.
 
 ## Shape
 New public extension in io.github.matthewjones372.pelican.jetty, existing Server.kt:
@@ -43,7 +43,7 @@ Api/Builder/constructor/default-mask descriptors and ALL existing frozen source/
 only a NEW compiled fixture is added. No constructor exposure or backend widening.
 
 ## Why this shape
-Recommended over a Doorlist owner/handle migration: reuse the library's transport lifetime and existing handle consumers.
+Recommended over an application owner/handle migration: reuse the library's transport lifetime and existing handle consumers.
 Alternative supported today: application-owned Server with public native handlers and its own explicit resource scope.
 No raw custom callback is reclassified as native; local docs compose via standalone docsHandler after native endpoints.
 
@@ -75,6 +75,6 @@ API dump shows additive new function/default bridge only. Full existing build/ch
 
 ## Open questions
 None for this bounded contract: root selected startDecorated and the <=200-line feature/docs entries above.
-Current Doorlist strict inputs do not establish broader core Body.Streaming closure; retain that gap and require
+Current application strict inputs do not establish broader core Body.Streaming closure; retain that gap and require
 its separate proof/fix if future scope promises those owned inputs, not as a prerequisite for absent inputs.
 Required Jetty ownership and Refuse final-response telemetry remain I01/O02 obligations; no activation/readiness credit.

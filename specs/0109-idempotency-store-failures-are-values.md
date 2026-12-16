@@ -6,7 +6,7 @@
 therefore has to throw when its database cannot reserve, complete, inspect or release a key. Pelican treats that as
 an undeclared server error, so the SPI hides a failure every real shared implementation must have.
 
-Doorlist hits this with `PostgresIdempotency`: JDBC failures escape its Pelican adapter and reach the catch-all 500
+A Postgres-backed store hits this: JDBC failures escape its Pelican adapter and reach the catch-all 500
 handler. The store contract should make unavailability explicit and Pelican should decide the HTTP response.
 
 ## Not doing
@@ -78,7 +78,7 @@ keeps the current hidden contract. The small local result lets Pelican alone tra
 2. Completion failure is a 500 rather than a 503. Pelican's default client retries 503 for a keyed request but
    deliberately does not retry 500; once the handler ran, the response is unknown rather than safely unavailable.
    Reserve failure remains a retryable 503 with `Retry-After: 1`.
-3. Doorlist migrates in a separate PR after the Pelican API lands, under Doorlist's own spec and dependency controls.
+3. Applications migrate after the Pelican API lands, each under its own change control.
 4. Status 500 prevents Pelican's default retry policy from retrying the completion-unknown response; `Retry-After`
    does not decide status eligibility. A custom policy may retry it, and a lost transport response has no status to
    inspect, so an opted-in transport may retry that failure. After lease expiry, replay is not guaranteed if

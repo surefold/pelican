@@ -5,11 +5,11 @@
 Two things about `sse<T>(...)` in 1.2.0 are fixed where they should not be. First, `eventName` is one string for the
 whole endpoint, so a stream of several kinds of event writes them all under one name, or none, and carries the kind
 inside `data`. A page then uses `onmessage` and switches on a field, and the 3.2 document describes one shape where
-the wire carries several. Doorlist's live sheet is that stream: `LiveEventDto.kind` is one of booking, hold, block or
+the wire carries several. A live feed is the usual case: a `kind` field is one of several event types or
 `resync`, every other field nullable to fit them all. Second, `keepAlive` is part of the endpoint's declaration,
-though the document never shows it and the right value is the proxy's idle timeout, a deployment fact. Doorlist
-builds its stream endpoints from functions taking the heartbeat (`staffLiveEndpoint(heartbeat)`) so a test need not
-wait 20 s (dependencies.md item 21).
+though the document never shows it and the right value is the proxy's idle timeout, a deployment fact. A service
+then builds its stream endpoints from functions taking the heartbeat (`liveEndpoint(heartbeat)`) so a test need not
+wait 20 s.
 
 What 1.2.0 already has, and this spec leaves alone: `id`, `retry`, `Last-Event-ID` and `lastEventId()`, the keep-alive
 comment on all three backends, the producer stopped when the client goes, and the 3.2 event schema.
@@ -72,7 +72,7 @@ second endpoint.
 
 ## Open questions
 
-1. **Is the names entry wanted?** Doorlist's own record says one name per endpoint is "the SSE model" and asks only
+1. **Is the names entry wanted?** One known user says one name per endpoint is "the SSE model" and asks only
    for the keep-alive. Recommended: build the keep-alive first and the names after, since a named event is how
    `EventSource` listeners are meant to be used and the 3.2 document can finally say what each one carries.
 2. **Which wins, `Api` or endpoint?** Recommended: the `Api`, as above; the endpoint's value is a default, and is not

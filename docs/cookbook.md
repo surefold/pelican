@@ -615,7 +615,7 @@ The native handler is built once; decoration finishes once before the connector 
 its local document after its endpoints. Use standalone `docsHandler`, retaining the combined docs/custom-start guards.
 `outer` is trusted to forward described operations and owns resources it creates until returning its tree.
 The caller owns the returned server and closes/stops it as for native `start`. Continue supplies no host or identity policy.
-Native cleanup and lifecycle limits still apply; this adds no Doorlist activation, complete admission telemetry or
+Native cleanup and lifecycle limits still apply; this adds no application activation, complete admission telemetry or
 broader core streamed-input ownership guarantee. See the [admission limits](reference.md#matched-operation-admission).
 
 ## Who may call
