@@ -1,0 +1,151 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "dev.surefold",
+    "module": "pelican-jackson",
+    "version": "2.1.2-pelican-g79f10d3f",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.4"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "dev.surefold",
+          "module": "pelican-core",
+          "version": {
+            "requires": "2.1.2-pelican-g79f10d3f"
+          }
+        },
+        {
+          "group": "com.fasterxml.jackson.module",
+          "module": "jackson-module-kotlin",
+          "version": {
+            "requires": "2.22.3"
+          }
+        },
+        {
+          "group": "com.fasterxml.jackson.datatype",
+          "module": "jackson-datatype-jsr310",
+          "version": {
+            "requires": "2.22.3"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "pelican-jackson-2.1.2-pelican-g79f10d3f.jar",
+          "url": "pelican-jackson-2.1.2-pelican-g79f10d3f.jar",
+          "size": 41805,
+          "sha512": "8eb780a8a7c6b6287d9cd70aba14cdd6ea90abb4736b86377182b26a7a6cf58129b6b17db38e022e7d02ca573576ae1c8fdb55efc7645cfbbb2fc4c4d964e10d",
+          "sha256": "6ffacd41547d4bf55090afe5d204cc006c3821535308e3bb9842cd10b7d7a657",
+          "sha1": "aa9096452d3ca9acc2e1f4fb05ecbfadc3043c5c",
+          "md5": "da09f70febafbf0575ee81b33572aaf0"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "io.swagger.core.v3",
+          "module": "swagger-core-jakarta",
+          "version": {
+            "requires": "2.2.55"
+          }
+        },
+        {
+          "group": "dev.surefold",
+          "module": "pelican-core",
+          "version": {
+            "requires": "2.1.2-pelican-g79f10d3f"
+          }
+        },
+        {
+          "group": "com.fasterxml.jackson.module",
+          "module": "jackson-module-kotlin",
+          "version": {
+            "requires": "2.22.3"
+          }
+        },
+        {
+          "group": "com.fasterxml.jackson.datatype",
+          "module": "jackson-datatype-jsr310",
+          "version": {
+            "requires": "2.22.3"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "pelican-jackson-2.1.2-pelican-g79f10d3f.jar",
+          "url": "pelican-jackson-2.1.2-pelican-g79f10d3f.jar",
+          "size": 41805,
+          "sha512": "8eb780a8a7c6b6287d9cd70aba14cdd6ea90abb4736b86377182b26a7a6cf58129b6b17db38e022e7d02ca573576ae1c8fdb55efc7645cfbbb2fc4c4d964e10d",
+          "sha256": "6ffacd41547d4bf55090afe5d204cc006c3821535308e3bb9842cd10b7d7a657",
+          "sha1": "aa9096452d3ca9acc2e1f4fb05ecbfadc3043c5c",
+          "md5": "da09f70febafbf0575ee81b33572aaf0"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "pelican-jackson-2.1.2-pelican-g79f10d3f-sources.jar",
+          "url": "pelican-jackson-2.1.2-pelican-g79f10d3f-sources.jar",
+          "size": 13265,
+          "sha512": "cb45bf1bd8fb6abe57ac87fe21abff08c5e3058bbc9bebb99af04f53f9a6f20d4110dcc8a96a4a300014f3960b4478911e7c57c7b46c5aa7247b8dfab73ab828",
+          "sha256": "1214a0a0486f6962ce9d054e9c04948744b469991039ebf48c7c2698939919a8",
+          "sha1": "fcf3a4f3123cdb806ca9fa924c3416ef75dd5b39",
+          "md5": "9aac9d0f55f02486ab39a2ec5cbcc78f"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "dev.surefold",
+    "module": "pelican-pekko-mcp",
+    "version": "2.1.2-pelican-g79f10d3f",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.4"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "dev.surefold",
+          "module": "pelican-pekko",
+          "version": {
+            "requires": "2.1.2-pelican-g79f10d3f"
+          }
+        },
+        {
+          "group": "dev.surefold",
+          "module": "pelican-mcp-server",
+          "version": {
+            "requires": "2.1.2-pelican-g79f10d3f"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "pelican-pekko-mcp-2.1.2-pelican-g79f10d3f.jar",
+          "url": "pelican-pekko-mcp-2.1.2-pelican-g79f10d3f.jar",
+          "size": 6637,
+          "sha512": "a13fcdef705bae09cde0e93aebe60ac4ca4f989e6b9a4eff1dea24b9269e708b87e55afd18415cece5ba5342fd7b89075569876b2081f6e4d1552d43a4f4c392",
+          "sha256": "299bd24b8bfd4c9d3102002cb59b81cb7849f7df11efc1871d5fbe9790ecfc8b",
+          "sha1": "9c1884c2977d701dbd74ed005cd8b2a0c5ff8ee2",
+          "md5": "20da3072b36e8d6dcc102b341ea4e035"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "dev.surefold",
+          "module": "pelican-pekko",
+          "version": {
+            "requires": "2.1.2-pelican-g79f10d3f"
+          }
+        },
+        {
+          "group": "dev.surefold",
+          "module": "pelican-mcp-server",
+          "version": {
+            "requires": "2.1.2-pelican-g79f10d3f"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "pelican-pekko-mcp-2.1.2-pelican-g79f10d3f.jar",
+          "url": "pelican-pekko-mcp-2.1.2-pelican-g79f10d3f.jar",
+          "size": 6637,
+          "sha512": "a13fcdef705bae09cde0e93aebe60ac4ca4f989e6b9a4eff1dea24b9269e708b87e55afd18415cece5ba5342fd7b89075569876b2081f6e4d1552d43a4f4c392",
+          "sha256": "299bd24b8bfd4c9d3102002cb59b81cb7849f7df11efc1871d5fbe9790ecfc8b",
+          "sha1": "9c1884c2977d701dbd74ed005cd8b2a0c5ff8ee2",
+          "md5": "20da3072b36e8d6dcc102b341ea4e035"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "pelican-pekko-mcp-2.1.2-pelican-g79f10d3f-sources.jar",
+          "url": "pelican-pekko-mcp-2.1.2-pelican-g79f10d3f-sources.jar",
+          "size": 2374,
+          "sha512": "e125e2466ddbe413dd8de0233ded145f441393147ab6bb3ec2f45f9ba8827c41a78af1d9e11b83fe8a8eb3fcdeb0db16554aa14d712ef250146097d5dac09b23",
+          "sha256": "e13500d8cabcaedf91e6984eed4f65cf397f06138635596401617c37447ded8a",
+          "sha1": "75363d7a438e40ce2e0c4e32202d9659e01deae8",
+          "md5": "3dc83ead78920e3599db2ce89760370e"
+        }
+      ]
+    }
+  ]
+}

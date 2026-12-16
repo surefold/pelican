@@ -1,0 +1,123 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "dev.surefold",
+    "module": "pelican-import",
+    "version": "2.1.2-pelican-g79f10d3f",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.4"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "dev.surefold",
+          "module": "pelican-codegen",
+          "version": {
+            "requires": "2.1.2-pelican-g79f10d3f"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "pelican-import-2.1.2-pelican-g79f10d3f.jar",
+          "url": "pelican-import-2.1.2-pelican-g79f10d3f.jar",
+          "size": 246396,
+          "sha512": "e90c3024aa2e34c788a1c002617e78f97e9ece802056018289e763511a9761bec42bc5820e1e2d96a05efab93c08974a1260810c9b5136978684f768af5be51f",
+          "sha256": "7c36dd362522976beca50c9257e580a0fc2cb6bd5c99a9cd52157aa5a6342368",
+          "sha1": "4f01af7550f373ca19da5a4b10a9ebcca58573f8",
+          "md5": "15c2def6b917876f784d2e6e974f32cb"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.snakeyaml",
+          "module": "snakeyaml-engine",
+          "version": {
+            "requires": "3.1.1"
+          }
+        },
+        {
+          "group": "dev.surefold",
+          "module": "pelican-codegen",
+          "version": {
+            "requires": "2.1.2-pelican-g79f10d3f"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "pelican-import-2.1.2-pelican-g79f10d3f.jar",
+          "url": "pelican-import-2.1.2-pelican-g79f10d3f.jar",
+          "size": 246396,
+          "sha512": "e90c3024aa2e34c788a1c002617e78f97e9ece802056018289e763511a9761bec42bc5820e1e2d96a05efab93c08974a1260810c9b5136978684f768af5be51f",
+          "sha256": "7c36dd362522976beca50c9257e580a0fc2cb6bd5c99a9cd52157aa5a6342368",
+          "sha1": "4f01af7550f373ca19da5a4b10a9ebcca58573f8",
+          "md5": "15c2def6b917876f784d2e6e974f32cb"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "pelican-import-2.1.2-pelican-g79f10d3f-sources.jar",
+          "url": "pelican-import-2.1.2-pelican-g79f10d3f-sources.jar",
+          "size": 60715,
+          "sha512": "05d49cfcd398610604f39e273873014809ac11e5c30c439bab0445a1de5eca093b5e58c96b5986dea6fb56ffdc69dc922126b99b52f7987424b37f3558de97f0",
+          "sha256": "9e5e2244317dc93d927a1801836f0a3350aba39594af23a1c555f80ea5f4ddf0",
+          "sha1": "dde61bbcdbe1b467e915af8fa83b8ea5e0677d63",
+          "md5": "11afce8459aa9d0f75949bcc10df7bed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "dev.surefold",
+    "module": "pelican-metrics-otel",
+    "version": "2.1.2-pelican-g79f10d3f",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.4"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "dev.surefold",
+          "module": "pelican-core",
+          "version": {
+            "requires": "2.1.2-pelican-g79f10d3f"
+          }
+        },
+        {
+          "group": "io.opentelemetry",
+          "module": "opentelemetry-api",
+          "version": {
+            "requires": "1.67.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "pelican-metrics-otel-2.1.2-pelican-g79f10d3f.jar",
+          "url": "pelican-metrics-otel-2.1.2-pelican-g79f10d3f.jar",
+          "size": 23405,
+          "sha512": "45e0323d09a287db5d3c91c0d1287b1e8121172e458347d6d0c1df239834ccc7c8e69957c06cb3b75608bf14a69c634d269cdad852841ca2e13e39290eec8314",
+          "sha256": "f39407604414c5a20841af9ae4d68373a54f2cf77074a25d3fd805691f557183",
+          "sha1": "405573ce4d116b66d12ed704c4d45a1c0079a765",
+          "md5": "7cca78ab2cd7afadcd0c08e056d0ea75"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "dev.surefold",
+          "module": "pelican-core",
+          "version": {
+            "requires": "2.1.2-pelican-g79f10d3f"
+          }
+        },
+        {
+          "group": "io.opentelemetry",
+          "module": "opentelemetry-api",
+          "version": {
+            "requires": "1.67.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "pelican-metrics-otel-2.1.2-pelican-g79f10d3f.jar",
+          "url": "pelican-metrics-otel-2.1.2-pelican-g79f10d3f.jar",
+          "size": 23405,
+          "sha512": "45e0323d09a287db5d3c91c0d1287b1e8121172e458347d6d0c1df239834ccc7c8e69957c06cb3b75608bf14a69c634d269cdad852841ca2e13e39290eec8314",
+          "sha256": "f39407604414c5a20841af9ae4d68373a54f2cf77074a25d3fd805691f557183",
+          "sha1": "405573ce4d116b66d12ed704c4d45a1c0079a765",
+          "md5": "7cca78ab2cd7afadcd0c08e056d0ea75"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "pelican-metrics-otel-2.1.2-pelican-g79f10d3f-sources.jar",
+          "url": "pelican-metrics-otel-2.1.2-pelican-g79f10d3f-sources.jar",
+          "size": 10401,
+          "sha512": "057f2c9a32f1461cd913714ed8cc70fde002455cc24a0ea0c534d7c1d032e598e75acd8af2bdf297853bddad2121d0b5e1315d1f59f62fb220584aa428974dd2",
+          "sha256": "6403316d7a8d8ea22b8c9c838e64d131f1d6b1580c70cec2dd554493905fa990",
+          "sha1": "794947f8b4016def5a5b0f51bce9cea330809db2",
+          "md5": "b746594741ef23aaa8a3bd13812fc58a"
+        }
+      ]
+    }
+  ]
+}

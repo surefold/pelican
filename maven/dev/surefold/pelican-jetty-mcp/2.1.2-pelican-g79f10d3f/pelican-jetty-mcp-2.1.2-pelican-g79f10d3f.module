@@ -1,0 +1,130 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "dev.surefold",
+    "module": "pelican-jetty-mcp",
+    "version": "2.1.2-pelican-g79f10d3f",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.4"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "dev.surefold",
+          "module": "pelican-jetty",
+          "version": {
+            "requires": "2.1.2-pelican-g79f10d3f"
+          }
+        },
+        {
+          "group": "dev.surefold",
+          "module": "pelican-mcp-server",
+          "version": {
+            "requires": "2.1.2-pelican-g79f10d3f"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "pelican-jetty-mcp-2.1.2-pelican-g79f10d3f.jar",
+          "url": "pelican-jetty-mcp-2.1.2-pelican-g79f10d3f.jar",
+          "size": 8488,
+          "sha512": "37099931376afe5a2fee9200449f6c956915c3533d9799c088ff1803a9ddf79a267b94c65dc504a60835646ab37ae2bc42b56e44cf8219f293bced287c3d4990",
+          "sha256": "d9685bfa20110f81694581b57e02743d74685d4e5b238d50bbadd9461a553493",
+          "sha1": "8cb8a88acc15fae075be807bbb121e9216fb1f94",
+          "md5": "f3b3c0a3a14a4372b8c7f55b2c1172e8"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "dev.surefold",
+          "module": "pelican-jetty",
+          "version": {
+            "requires": "2.1.2-pelican-g79f10d3f"
+          }
+        },
+        {
+          "group": "dev.surefold",
+          "module": "pelican-mcp-server",
+          "version": {
+            "requires": "2.1.2-pelican-g79f10d3f"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "pelican-jetty-mcp-2.1.2-pelican-g79f10d3f.jar",
+          "url": "pelican-jetty-mcp-2.1.2-pelican-g79f10d3f.jar",
+          "size": 8488,
+          "sha512": "37099931376afe5a2fee9200449f6c956915c3533d9799c088ff1803a9ddf79a267b94c65dc504a60835646ab37ae2bc42b56e44cf8219f293bced287c3d4990",
+          "sha256": "d9685bfa20110f81694581b57e02743d74685d4e5b238d50bbadd9461a553493",
+          "sha1": "8cb8a88acc15fae075be807bbb121e9216fb1f94",
+          "md5": "f3b3c0a3a14a4372b8c7f55b2c1172e8"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "pelican-jetty-mcp-2.1.2-pelican-g79f10d3f-sources.jar",
+          "url": "pelican-jetty-mcp-2.1.2-pelican-g79f10d3f-sources.jar",
+          "size": 2217,
+          "sha512": "9c980a9891f17cb620a1cf293da76cabca7a58ddbee3a8a225685ab057e33884d13dd9f12c3f49a26896c4b9c5ed873cf5ff2fab8b12b59ec4b054c1e9caf5d3",
+          "sha256": "67d7fbd050ee0cc3cab4ca774c6d6d5ffde6893496bd83b2b03f074bc2758264",
+          "sha1": "65839a0dffca18d3bc542200aa5743ce65d05656",
+          "md5": "4de31b96ac15054fd4890c29f35a818e"
+        }
+      ]
+    }
+  ]
+}

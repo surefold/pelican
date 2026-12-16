@@ -1,0 +1,116 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "dev.surefold",
+    "module": "pelican-schema",
+    "version": "2.1.2-pelican-g79f10d3f",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.4"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "dev.surefold",
+          "module": "pelican-core",
+          "version": {
+            "requires": "2.1.2-pelican-g79f10d3f"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "pelican-schema-2.1.2-pelican-g79f10d3f.jar",
+          "url": "pelican-schema-2.1.2-pelican-g79f10d3f.jar",
+          "size": 17078,
+          "sha512": "fec4484e753622eed5ebcd6aaf0585932c43eed17e40e1d6c68d416a3e5d85093918be3a631af2c7591e1c5299654d1dd17751d4fad77c38a7b1fb04218955f9",
+          "sha256": "86b33364a41c27bd5a02aba997e5d47633a5f49aa205cf4ecf0558ffe6d85c64",
+          "sha1": "da6065fd4bef5ca8ff30f96c5a59b51dcf44b328",
+          "md5": "9ee3456c9f7615d27fbaa831e43d9f99"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "dev.surefold",
+          "module": "pelican-core",
+          "version": {
+            "requires": "2.1.2-pelican-g79f10d3f"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "pelican-schema-2.1.2-pelican-g79f10d3f.jar",
+          "url": "pelican-schema-2.1.2-pelican-g79f10d3f.jar",
+          "size": 17078,
+          "sha512": "fec4484e753622eed5ebcd6aaf0585932c43eed17e40e1d6c68d416a3e5d85093918be3a631af2c7591e1c5299654d1dd17751d4fad77c38a7b1fb04218955f9",
+          "sha256": "86b33364a41c27bd5a02aba997e5d47633a5f49aa205cf4ecf0558ffe6d85c64",
+          "sha1": "da6065fd4bef5ca8ff30f96c5a59b51dcf44b328",
+          "md5": "9ee3456c9f7615d27fbaa831e43d9f99"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "pelican-schema-2.1.2-pelican-g79f10d3f-sources.jar",
+          "url": "pelican-schema-2.1.2-pelican-g79f10d3f-sources.jar",
+          "size": 4404,
+          "sha512": "60405bbbc95b4af6384ace0a6999d80e34a7fe4cc1f4142012870bc77022feb9b219eda60f31fd4041a30ea871fc926aaa4e84f417b0007ecec7a76dc6fcc875",
+          "sha256": "6f2b63f2dc05b1f81a563a2f25c5a1526ba5de6074696f56abf9b44c4ab10302",
+          "sha1": "33ccf960a6439a408759304f41e57da6a6e0e947",
+          "md5": "ef2dd390a529c24b5991946a766e440b"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "dev.surefold",
+    "module": "pelican-kotlinx",
+    "version": "2.1.2-pelican-g79f10d3f",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.4"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "dev.surefold",
+          "module": "pelican-core",
+          "version": {
+            "requires": "2.1.2-pelican-g79f10d3f"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "pelican-kotlinx-2.1.2-pelican-g79f10d3f.jar",
+          "url": "pelican-kotlinx-2.1.2-pelican-g79f10d3f.jar",
+          "size": 20355,
+          "sha512": "05401094ee2df45ee06e56ccf5ff4877b6584974b50dcb1ab13348c9c5195deeea4f803260ef03c48c00896e5c4c1f32bc2bcc4352b1ecfb367dc54612267469",
+          "sha256": "94a315652d2ba37a5b24528e7de8778c2bc758f3e231a2c06c7b6998693829c6",
+          "sha1": "f255f81db7781d09a780558d76cc42814cee5c3f",
+          "md5": "fa56ee074204bb32a4a4178b71ac5962"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "dev.surefold",
+          "module": "pelican-core",
+          "version": {
+            "requires": "2.1.2-pelican-g79f10d3f"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-serialization-json",
+          "version": {
+            "requires": "1.11.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "pelican-kotlinx-2.1.2-pelican-g79f10d3f.jar",
+          "url": "pelican-kotlinx-2.1.2-pelican-g79f10d3f.jar",
+          "size": 20355,
+          "sha512": "05401094ee2df45ee06e56ccf5ff4877b6584974b50dcb1ab13348c9c5195deeea4f803260ef03c48c00896e5c4c1f32bc2bcc4352b1ecfb367dc54612267469",
+          "sha256": "94a315652d2ba37a5b24528e7de8778c2bc758f3e231a2c06c7b6998693829c6",
+          "sha1": "f255f81db7781d09a780558d76cc42814cee5c3f",
+          "md5": "fa56ee074204bb32a4a4178b71ac5962"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "pelican-kotlinx-2.1.2-pelican-g79f10d3f-sources.jar",
+          "url": "pelican-kotlinx-2.1.2-pelican-g79f10d3f-sources.jar",
+          "size": 6225,
+          "sha512": "c04a926ad32ab3bd47fa510a39727e086fc5b36997e8a020239e602c522a33e7e00e9387b354fad7f28a750955fa80f7b635b589f75b49ca3f839d4d6ea459bf",
+          "sha256": "8a9306421f742af36adf68094f4cf6793669a4380755c50f446c5365fb95018a",
+          "sha1": "71a1fc6e96efd0e32d44d0cb0b12b7c3b3dd9e87",
+          "md5": "755700771b5a1b1429b6bfceb4ec4ee5"
+        }
+      ]
+    }
+  ]
+}

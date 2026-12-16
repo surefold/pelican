@@ -1,0 +1,116 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "dev.surefold",
+    "module": "pelican-health",
+    "version": "2.1.2-pelican-g79f10d3f",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.4"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "dev.surefold",
+          "module": "pelican-core",
+          "version": {
+            "requires": "2.1.2-pelican-g79f10d3f"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "pelican-health-2.1.2-pelican-g79f10d3f.jar",
+          "url": "pelican-health-2.1.2-pelican-g79f10d3f.jar",
+          "size": 33963,
+          "sha512": "81f68ccc3ec483a79b629e659ec9e2e0693bfec55cac6ebfa51d93a6e819ecfd99e4f58dd1876d0158e4d9cda99d94e9c6cee190bb28e7d2a8612c82498fcece",
+          "sha256": "2b8b4f96248863adaf81725059c30689606c03d7288ebc1b4861eb4916036e7e",
+          "sha1": "1e9f043b74e584832f4e126c60ef3829d9e7a57d",
+          "md5": "90987f82ce1483b82685e6f1d4a2f18f"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "dev.surefold",
+          "module": "pelican-core",
+          "version": {
+            "requires": "2.1.2-pelican-g79f10d3f"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "pelican-health-2.1.2-pelican-g79f10d3f.jar",
+          "url": "pelican-health-2.1.2-pelican-g79f10d3f.jar",
+          "size": 33963,
+          "sha512": "81f68ccc3ec483a79b629e659ec9e2e0693bfec55cac6ebfa51d93a6e819ecfd99e4f58dd1876d0158e4d9cda99d94e9c6cee190bb28e7d2a8612c82498fcece",
+          "sha256": "2b8b4f96248863adaf81725059c30689606c03d7288ebc1b4861eb4916036e7e",
+          "sha1": "1e9f043b74e584832f4e126c60ef3829d9e7a57d",
+          "md5": "90987f82ce1483b82685e6f1d4a2f18f"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "pelican-health-2.1.2-pelican-g79f10d3f-sources.jar",
+          "url": "pelican-health-2.1.2-pelican-g79f10d3f-sources.jar",
+          "size": 6946,
+          "sha512": "5fa3e12ddb27a67a81146509806c311a53b500ed3bf7c2c987d24e928b4a6346980232bb69a01f5d07a4998e4be4daca3b324cf8a056b413f3d60251840d9c41",
+          "sha256": "c90a090d374b7c7a015844a286e143183078275cf9c7eb1f79401f6b36b1d3e5",
+          "sha1": "e743f6c277faa4aecb43634e481a2ed60675eb56",
+          "md5": "e3f115cc6e8392ee809da685fbf3f45c"
+        }
+      ]
+    }
+  ]
+}

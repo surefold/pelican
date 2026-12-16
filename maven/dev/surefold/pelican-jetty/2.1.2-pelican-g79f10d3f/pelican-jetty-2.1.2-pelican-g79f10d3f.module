@@ -1,0 +1,144 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "dev.surefold",
+    "module": "pelican-jetty",
+    "version": "2.1.2-pelican-g79f10d3f",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.4"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "dev.surefold",
+          "module": "pelican-core",
+          "version": {
+            "requires": "2.1.2-pelican-g79f10d3f"
+          }
+        },
+        {
+          "group": "org.eclipse.jetty",
+          "module": "jetty-server",
+          "version": {
+            "requires": "12.1.13"
+          }
+        },
+        {
+          "group": "org.slf4j",
+          "module": "slf4j-api",
+          "version": {
+            "requires": "2.0.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "pelican-jetty-2.1.2-pelican-g79f10d3f.jar",
+          "url": "pelican-jetty-2.1.2-pelican-g79f10d3f.jar",
+          "size": 111234,
+          "sha512": "ecc8d7ac8935ba5c6c370d539ada32364cc9ea2bd698f1a2b9b736f5f88ad6f0a18fd670ab8fa9c5fab4723ec6ee91f234d82ef397448494eca1164eac65b7c7",
+          "sha256": "8afc6f113ca4d0c77a9e4978ba37ed956dff85dc4ababffaea8ca813cea430bf",
+          "sha1": "391463745f9f1debc7929da43a63241586716334",
+          "md5": "aee52864281e6feb96980598c37c1d5a"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "dev.surefold",
+          "module": "pelican-core",
+          "version": {
+            "requires": "2.1.2-pelican-g79f10d3f"
+          }
+        },
+        {
+          "group": "org.eclipse.jetty",
+          "module": "jetty-server",
+          "version": {
+            "requires": "12.1.13"
+          }
+        },
+        {
+          "group": "org.slf4j",
+          "module": "slf4j-api",
+          "version": {
+            "requires": "2.0.20"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "pelican-jetty-2.1.2-pelican-g79f10d3f.jar",
+          "url": "pelican-jetty-2.1.2-pelican-g79f10d3f.jar",
+          "size": 111234,
+          "sha512": "ecc8d7ac8935ba5c6c370d539ada32364cc9ea2bd698f1a2b9b736f5f88ad6f0a18fd670ab8fa9c5fab4723ec6ee91f234d82ef397448494eca1164eac65b7c7",
+          "sha256": "8afc6f113ca4d0c77a9e4978ba37ed956dff85dc4ababffaea8ca813cea430bf",
+          "sha1": "391463745f9f1debc7929da43a63241586716334",
+          "md5": "aee52864281e6feb96980598c37c1d5a"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "pelican-jetty-2.1.2-pelican-g79f10d3f-sources.jar",
+          "url": "pelican-jetty-2.1.2-pelican-g79f10d3f-sources.jar",
+          "size": 28471,
+          "sha512": "ecf1dc50097b25012f335bfb2d15886eefd893d385b3e01b39e8fed2306539fa15b9501ca3b41272cd3e737e3ae760dc5cc6ee71cbcdb84a75c40807256cb6b1",
+          "sha256": "140b18eb4fd20ffd0eb4439647368ae21e232bb879ac2a62191aa9c9a5f15db2",
+          "sha1": "18d09d70fa9f3dfb9e6db3e39a99f008e880de42",
+          "md5": "b8b890958cba98b0ef426ae681874633"
+        }
+      ]
+    }
+  ]
+}

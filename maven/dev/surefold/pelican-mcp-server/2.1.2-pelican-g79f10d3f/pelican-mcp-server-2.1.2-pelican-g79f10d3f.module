@@ -1,0 +1,116 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "dev.surefold",
+    "module": "pelican-mcp-server",
+    "version": "2.1.2-pelican-g79f10d3f",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.4"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "dev.surefold",
+          "module": "pelican-mcp",
+          "version": {
+            "requires": "2.1.2-pelican-g79f10d3f"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "pelican-mcp-server-2.1.2-pelican-g79f10d3f.jar",
+          "url": "pelican-mcp-server-2.1.2-pelican-g79f10d3f.jar",
+          "size": 22306,
+          "sha512": "21bf7d081d42ab4a6092469b12af9ee0323d9f3f2fb769b001f80ad3b0dd0169e946124c7cb590de1a1a4f8d93e077f2e2ea62bba652df615dd7ade7011f3e79",
+          "sha256": "5499b2b3bd261e803677125916785f2b316717a31bff09b46cc83f87496c5162",
+          "sha1": "d9dca8b46494ef1bb68dae33de9ee1079b62aca3",
+          "md5": "1863f22e90434a796cf95e5b9e321d9b"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "dev.surefold",
+          "module": "pelican-mcp",
+          "version": {
+            "requires": "2.1.2-pelican-g79f10d3f"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.5.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "pelican-mcp-server-2.1.2-pelican-g79f10d3f.jar",
+          "url": "pelican-mcp-server-2.1.2-pelican-g79f10d3f.jar",
+          "size": 22306,
+          "sha512": "21bf7d081d42ab4a6092469b12af9ee0323d9f3f2fb769b001f80ad3b0dd0169e946124c7cb590de1a1a4f8d93e077f2e2ea62bba652df615dd7ade7011f3e79",
+          "sha256": "5499b2b3bd261e803677125916785f2b316717a31bff09b46cc83f87496c5162",
+          "sha1": "d9dca8b46494ef1bb68dae33de9ee1079b62aca3",
+          "md5": "1863f22e90434a796cf95e5b9e321d9b"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "pelican-mcp-server-2.1.2-pelican-g79f10d3f-sources.jar",
+          "url": "pelican-mcp-server-2.1.2-pelican-g79f10d3f-sources.jar",
+          "size": 8448,
+          "sha512": "a57d618daaca41cbb6a8a74a2e3336a3ffa15c5f0e1cfedf9c17e1d70c6b3b647b7d48b94611af89ee442d3bc9d905a3c16dad8f768dc855902592440fc05e63",
+          "sha256": "3b224c14c594ed98138f716091088837f58b7878a1e661f18610abe10ecf38e9",
+          "sha1": "fede5f9d5aff183aafeb6ea64c118b851a761bbd",
+          "md5": "acb276705f58b31a9542844539c95ae4"
+        }
+      ]
+    }
+  ]
+}
