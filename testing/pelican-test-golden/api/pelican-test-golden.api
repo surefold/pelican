@@ -11,8 +11,10 @@ public final class dev/surefold/pelican/test/golden/Golden {
 	public static synthetic fun operation$default (Ldev/surefold/pelican/test/golden/Golden;Ldev/surefold/pelican/ApiSpec;Ldev/surefold/pelican/Endpoint;Ljava/lang/String;ILjava/lang/Object;)V
 	public final fun operations (Ldev/surefold/pelican/ApiSpec;Ljava/lang/String;)V
 	public final fun operations (Ldev/surefold/pelican/ApiSpec;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+	public final fun operations (Ldev/surefold/pelican/ApiSpec;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)V
 	public static synthetic fun operations$default (Ldev/surefold/pelican/test/golden/Golden;Ldev/surefold/pelican/ApiSpec;Ljava/lang/String;ILjava/lang/Object;)V
 	public static synthetic fun operations$default (Ldev/surefold/pelican/test/golden/Golden;Ldev/surefold/pelican/ApiSpec;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+	public static synthetic fun operations$default (Ldev/surefold/pelican/test/golden/Golden;Ldev/surefold/pelican/ApiSpec;Ljava/lang/String;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
 	public final fun request (Ljava/lang/String;Ldev/surefold/pelican/test/RequestSpec;)V
 	public final fun response (Ljava/lang/String;Ldev/surefold/pelican/test/ResponseSpec;)V
 	public final fun text (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V

@@ -72,7 +72,7 @@ public document, so I recommend keeping facts test-side.
 - [x] **`spec-0111-golden-groups`**: `groupBy` on `operations`, retirement
       per group. Done when: a test with two groups writes two folders, and
       deleting an endpoint fails in its group.
-- [ ] **`spec-0111-golden-facts`**: `facts` recorded under `x-facts`.
+- [x] **`spec-0111-golden-facts`**: `facts` recorded under `x-facts`.
       Done when: changing one fact fails with the endpoint and fact named.
 - [ ] **`spec-0111-golden-variants`**: the variant-map overload and
       `common/`. Done when: three identical variants write only to
