@@ -9,18 +9,18 @@ tagged components times the size of the document, and it is paid on every
 `openApi()` call: `openApiJson`, `docsHandler`, audience projections and
 `changesFrom`.
 
-A real service sees this. Doorlist has a few hundred operations and many
+A real service sees this. One has a few hundred operations and many
 tagged failures. In its suites that build its documents (an api's golden
 files, the operation-ownership graph and the local path checks), JFR puts
 `refsTo` at 27% of the test JVM's CPU: 314 of 1,147 samples, and 87% of the
-time inside `openApi`. Before Doorlist stopped rendering its documents until
+time inside `openApi`. Before that service stopped rendering its documents until
 one is asked for, `refsTo` was 17% of the CPU of its whole api test run.
 
 ## Not doing
 
 - The check itself. The same documents are refused, with the same messages.
 - Caching a rendered document, or rendering it lazily. That is the caller's
-  choice: Doorlist already renders on request.
+  choice: the service already renders on request.
 - Anything else in `openApi`. Once this is fixed, nothing else in it stands
   out in the profile.
 
@@ -63,9 +63,9 @@ internals. Recommend the separate walk.
 ./gradlew build
 ```
 
-The prototype was checked against Doorlist. With the change compiled into
-pelican-openapi 2.0.0, `ApiByAreaGoldensSuite`, `OperationOwnershipGraphSuite`
-and `OperationalPathsSuite` all passed with byte-identical golden documents.
+The prototype was checked against that service. With the change compiled into
+pelican-openapi 2.0.0, its document golden suites all passed with byte-identical
+documents.
 `declareTags` samples fell from 332 to 21, and the JVM's from 1,147 to 822.
 
 ## Open questions

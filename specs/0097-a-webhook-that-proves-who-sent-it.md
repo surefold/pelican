@@ -5,14 +5,14 @@
 A service receiving Stripe's events has to check `Stripe-Signature` over the exact bytes Stripe sent, before anything
 decodes them, and refuse a stale timestamp so a captured request cannot be replayed. Pelican decodes a JSON body
 before the handler runs, so the handler never sees those bytes; the service declares `rawBody()` and decodes by hand,
-and the document then shows an opaque body. Doorlist plans `WebhookSignatures` for Stripe, SES and SMS callbacks and
-for signing its own outbound events in phase 3 (dependencies.md item 7). Pelican describes outbound `webhook(...)`
+and the document then shows an opaque body. A service taking payment, email and SMS callbacks needs this, and
+wants to sign its own outbound events too. Pelican describes outbound `webhook(...)`
 and its generated sender, but signs nothing, and a receiver is told only that an `X-Signature` header exists.
 
 ## Not doing
 
 - **SNS.** Its signatures are RSA over a canonical string, with the certificate fetched from a URL in the message.
-  That fetch is an outbound call needing its own host rules (Doorlist's `SafeFetch`, item 16), so it is a later spec.
+  That fetch is an outbound call needing its own host rules (an egress allow-list), so it is a later spec.
 - **Deduplication.** A signed event can still arrive twice; the service keys on its id, or a later spec maps
   `webhook-id` onto 0092's store.
 - **Secret storage and rotation schedules.** The service supplies the current secrets; Pelican tries each.
