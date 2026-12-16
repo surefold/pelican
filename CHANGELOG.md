@@ -31,6 +31,11 @@ one.
 
 ## Unreleased
 
+### Added
+
+- **`Golden.operations(api, groupBy = { … })`** files each operation under `operations/<group>/`, so a large API's
+  goldens split by part. An endpoint removed from the spec fails in the group it was recorded in (spec 0111).
+
 ### Changed
 
 - **Releases are on GitHub Packages too**, `https://maven.pkg.github.com/surefold/pelican`, beside the snapshots, as
