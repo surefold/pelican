@@ -267,6 +267,39 @@ class GoldenTest {
         failure shouldContain "every subscriber registered for it stops being told"
     }
 
+    // ------------------------------------------------------------ by group (0111)
+
+    /** Splits the orders by path: the count in its own group, everything else in `orders`. */
+    private val byPath: (Endpoint<*, *>) -> String = { if (it == countOrders) "counts" else "orders" }
+
+    @Test
+    fun `a group puts each operation in its own folder`(@TempDir dir: Path) {
+        message { Golden(directory = dir, update = false).operations(spec(), groupBy = byPath) }
+
+        Files.exists(dir.resolve("operations/orders/getOrder_new.json")) shouldBe true
+        Files.exists(dir.resolve("operations/counts/get-orders-count_new.json")) shouldBe true
+        Files.exists(dir.resolve("operations/getOrder_new.json")) shouldBe false
+    }
+
+    @Test
+    fun `an endpoint deleted from a group fails in that group`(@TempDir dir: Path) {
+        Golden(directory = dir, update = true).operations(spec(listOf(getOrder, countOrders)), groupBy = byPath)
+
+        val failure = message {
+            Golden(directory = dir, update = false).operations(spec(listOf(getOrder)), groupBy = byPath)
+        }
+
+        failure shouldContain "GET /orders/count"
+        failure shouldContain "operations/counts/get-orders-count.json"
+    }
+
+    @Test
+    fun `a group that is not one folder name is refused`(@TempDir dir: Path) {
+        shouldThrow<IllegalArgumentException> {
+            Golden(directory = dir, update = true).operations(spec(), groupBy = { "../elsewhere" })
+        }.message shouldContain "../elsewhere"
+    }
+
     @Test
     fun `an optional parameter is not a break, so the golden moves and the test passes`(@TempDir dir: Path) {
         published(dir)

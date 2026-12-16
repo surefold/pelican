@@ -150,13 +150,32 @@ class Golden(
      * Every operation is compared before anything is thrown, so one run reports
      * every endpoint that broke rather than the first.
      */
-    fun operations(api: ApiSpec, folder: String = "operations") {
-        val slices = api.endpoints.filterNot { it.hidden }.map { fileName(it) to sliceOf(api, endpoint = it) } +
-            api.webhooks.filterNot { it.operation.hidden }.map { "webhook-${it.name}" to sliceOf(api, webhook = it) }
+    fun operations(api: ApiSpec, folder: String = "operations"): Unit = record(api, folder, groupBy = null)
+
+    /**
+     * [operations], with each file in a folder of its own group: `operations/<group>/getOrder.json`.
+     *
+     * A big API in one folder means every change lands beside every other, so
+     * a diff cannot say which part of the service moved. [groupBy] names the
+     * part — a tag, an area, a team — for each endpoint, and for a webhook by
+     * its operation. A group is one folder name. An endpoint that leaves the
+     * spec fails in the group it was recorded in (spec 0111).
+     */
+    fun operations(api: ApiSpec, folder: String = "operations", groupBy: (Endpoint<*, *>) -> String): Unit =
+        record(api, folder, groupBy)
+
+    private fun record(api: ApiSpec, folder: String, groupBy: ((Endpoint<*, *>) -> String)?) {
+        fun placed(endpoint: Endpoint<*, *>, name: String) =
+            if (groupBy == null) name else "${group(groupBy(endpoint))}/$name"
+
+        val slices = api.endpoints.filterNot { it.hidden }
+            .map { placed(it, fileName(it)) to sliceOf(api, endpoint = it) } +
+            api.webhooks.filterNot { it.operation.hidden }
+                .map { placed(it.operation, "webhook-${it.name}") to sliceOf(api, webhook = it) }
 
         val verdicts = slices.map { (name, slice) -> compare(within(folder, name), slice) }
         val changes = verdicts.filterIsInstance<Verdict.Broken>().flatMap { it.changes } +
-            retired(folder, slices.map { it.first })
+            retired(folder, slices.map { it.first }, grouped = groupBy != null)
         val unreviewed = verdicts.filterIsInstance<Verdict.Unreviewed>()
 
         if (changes.isEmpty() && unreviewed.isEmpty()) return
@@ -176,12 +195,14 @@ class Golden(
      * passes silently, which is the opposite of what it costs. A golden with
      * nothing left to regenerate it *is* the deletion, and it is read as one.
      */
-    private fun retired(folder: String, produced: List<String>): List<ApiChange> {
+    private fun retired(folder: String, produced: List<String>, grouped: Boolean): List<ApiChange> {
         val where = if (folder.isEmpty()) directory else directory.resolve(folder)
         if (Files.notExists(where)) return emptyList()
 
-        val orphans = Files.list(where).use { files ->
-            files.map { it.fileName.toString() }
+        // Grouped, a golden is `<group>/<name>.json`, and a whole group can be the thing that went.
+        val orphans = (if (grouped) Files.walk(where) else Files.list(where)).use { files ->
+            files.filter { Files.isRegularFile(it) }
+                .map { where.relativize(it).joinToString("/") }
                 .filter { it.endsWith(".json") && !it.endsWith("_new.json") && !it.endsWith("_changed.json") }
                 .map { it.removeSuffix(".json") }
                 .toList()
@@ -349,6 +370,14 @@ class Golden(
         return Verdict.Broken(golden, changed, changes)
     }
 
+    /** A group is one folder name, so a group cannot write outside [directory]. */
+    private fun group(name: String): String {
+        require(name.matches(GROUP) && name != "." && name != "..") {
+            "A golden group is one folder name, of letters, digits, `.`, `_` and `-`; `$name` is not."
+        }
+        return name
+    }
+
     private fun within(folder: String, name: String) = if (folder.isEmpty()) name else "$folder/$name"
 
     /** The recorded document, and the text it was recorded as, normalised for comparison. */
@@ -471,6 +500,8 @@ private fun sliceOf(api: ApiSpec, endpoint: Endpoint<*, *>? = null, webhook: Web
 
     return JsonObj(alone.openApi().fields - PREAMBLE)
 }
+
+private val GROUP = Regex("[A-Za-z0-9._-]+")
 
 /** Identical in every operation's file, and [Golden.document] is where a change to it belongs. */
 private val PREAMBLE = setOf("openapi", "info", "servers")

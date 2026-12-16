@@ -69,7 +69,7 @@ public document, so I recommend keeping facts test-side.
 
 ## Stack
 
-- [ ] **`spec-0111-golden-groups`**: `groupBy` on `operations`, retirement
+- [x] **`spec-0111-golden-groups`**: `groupBy` on `operations`, retirement
       per group. Done when: a test with two groups writes two folders, and
       deleting an endpoint fails in its group.
 - [ ] **`spec-0111-golden-facts`**: `facts` recorded under `x-facts`.
