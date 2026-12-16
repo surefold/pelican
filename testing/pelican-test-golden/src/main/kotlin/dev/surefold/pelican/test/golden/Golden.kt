@@ -4,6 +4,7 @@ import dev.surefold.pelican.ApiSpec
 import dev.surefold.pelican.Codecs
 import dev.surefold.pelican.Endpoint
 import dev.surefold.pelican.JsonObj
+import dev.surefold.pelican.JsonStr
 import dev.surefold.pelican.JsonValue
 import dev.surefold.pelican.Webhook
 import dev.surefold.pelican.apiSpec
@@ -150,7 +151,8 @@ class Golden(
      * Every operation is compared before anything is thrown, so one run reports
      * every endpoint that broke rather than the first.
      */
-    fun operations(api: ApiSpec, folder: String = "operations"): Unit = record(api, folder, groupBy = null)
+    fun operations(api: ApiSpec, folder: String = "operations"): Unit =
+        record(api, folder, groupBy = null, facts = null)
 
     /**
      * [operations], with each file in a folder of its own group: `operations/<group>/getOrder.json`.
@@ -162,16 +164,39 @@ class Golden(
      * spec fails in the group it was recorded in (spec 0111).
      */
     fun operations(api: ApiSpec, folder: String = "operations", groupBy: (Endpoint<*, *>) -> String): Unit =
-        record(api, folder, groupBy)
+        record(api, folder, groupBy, facts = null)
 
-    private fun record(api: ApiSpec, folder: String, groupBy: ((Endpoint<*, *>) -> String)?) {
+    /**
+     * [operations], with the service's own facts about each operation recorded
+     * under `x-facts` in its file: who owns it, who may call it, where it is
+     * served. They are not part of OpenAPI, but they are reviewed with the
+     * contract, so they sit in the same file and any change to one fails, like
+     * [text] (spec 0111). A webhook is given the facts of its operation.
+     */
+    fun operations(
+        api: ApiSpec,
+        folder: String = "operations",
+        groupBy: ((Endpoint<*, *>) -> String)? = null,
+        facts: (Endpoint<*, *>) -> Map<String, String>,
+    ): Unit = record(api, folder, groupBy, facts)
+
+    private fun record(
+        api: ApiSpec,
+        folder: String,
+        groupBy: ((Endpoint<*, *>) -> String)?,
+        facts: ((Endpoint<*, *>) -> Map<String, String>)?,
+    ) {
         fun placed(endpoint: Endpoint<*, *>, name: String) =
             if (groupBy == null) name else "${group(groupBy(endpoint))}/$name"
 
+        fun stated(endpoint: Endpoint<*, *>, slice: JsonObj) = if (facts == null) slice else {
+            JsonObj(slice.fields + (FACTS to JsonObj(facts(endpoint).toSortedMap().mapValues { JsonStr(it.value) })))
+        }
+
         val slices = api.endpoints.filterNot { it.hidden }
-            .map { placed(it, fileName(it)) to sliceOf(api, endpoint = it) } +
+            .map { placed(it, fileName(it)) to stated(it, sliceOf(api, endpoint = it)) } +
             api.webhooks.filterNot { it.operation.hidden }
-                .map { placed(it.operation, "webhook-${it.name}") to sliceOf(api, webhook = it) }
+                .map { placed(it.operation, "webhook-${it.name}") to stated(it.operation, sliceOf(api, webhook = it)) }
 
         val verdicts = slices.map { (name, slice) -> compare(within(folder, name), slice) }
         val changes = verdicts.filterIsInstance<Verdict.Broken>().flatMap { it.changes } +
@@ -248,8 +273,10 @@ class Golden(
      * The call a recording describes, named the way its counterparty would name
      * it — which is also how the file says whether it was a route or a webhook.
      */
-    private fun recorded(golden: Path, section: String): String? {
-        val document = parseJsonOrNull(Files.readString(golden)) as? JsonObj ?: return null
+    private fun recorded(golden: Path, section: String): String? =
+        (parseJsonOrNull(Files.readString(golden)) as? JsonObj)?.let { named(it, section) }
+
+    private fun named(document: JsonObj, section: String): String? {
         val entries = (document[section] as? JsonObj)?.fields ?: return null
         val (key, item) = entries.entries.firstOrNull() ?: return null
         val method = (item as? JsonObj)?.fields?.keys?.firstOrNull() ?: return null
@@ -356,7 +383,7 @@ class Golden(
             return Verdict.Fine
         }
 
-        val changes = apiChanges(published, proposed)
+        val changes = apiChanges(published, proposed) + factChanges(published, proposed)
 
         if (changes.none { it.compatibility == Compatibility.BREAKING } && !strict) {
             // Nothing a caller has to act on, so the contract moves forward
@@ -368,6 +395,29 @@ class Golden(
 
         write(changed, rendered)
         return Verdict.Broken(golden, changed, changes)
+    }
+
+    /**
+     * Every fact that differs between the recording and this run. OpenAPI has
+     * no reading of them, so none is minor: each one is breaking, and is
+     * accepted the way any break is.
+     */
+    private fun factChanges(published: JsonObj, proposed: JsonObj): List<ApiChange> {
+        fun factsOf(document: JsonObj) =
+            (document.fields[FACTS] as? JsonObj)?.fields.orEmpty().mapValues { (it.value as? JsonStr)?.value }
+        val before = factsOf(published)
+        val after = factsOf(proposed)
+        val where = named(proposed, "paths") ?: named(proposed, "webhooks") ?: FACTS
+
+        return (before.keys + after.keys).sorted().filter { before[it] != after[it] }.map { fact ->
+            ApiChange(
+                Compatibility.BREAKING,
+                where,
+                "fact `$fact` was ${before[fact]?.let { "`$it`" } ?: "not set"}, " +
+                    "now ${after[fact]?.let { "`$it`" } ?: "not set"}",
+                "facts are reviewed by hand, so accept it once it has been read",
+            )
+        }
     }
 
     /** A group is one folder name, so a group cannot write outside [directory]. */
@@ -502,6 +552,9 @@ private fun sliceOf(api: ApiSpec, endpoint: Endpoint<*, *>? = null, webhook: Web
 }
 
 private val GROUP = Regex("[A-Za-z0-9._-]+")
+
+/** Where [Golden.operations] keeps an operation's facts, out of the way of anything OpenAPI defines. */
+private const val FACTS = "x-facts"
 
 /** Identical in every operation's file, and [Golden.document] is where a change to it belongs. */
 private val PREAMBLE = setOf("openapi", "info", "servers")

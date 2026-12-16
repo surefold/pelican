@@ -300,6 +300,42 @@ class GoldenTest {
         }.message shouldContain "../elsewhere"
     }
 
+    // ------------------------------------------------------------ facts (0111)
+
+    private fun owner(team: String): (Endpoint<*, *>) -> Map<String, String> = { mapOf("owner" to team) }
+
+    @Test
+    fun `facts are recorded in the operation's own file`(@TempDir dir: Path) {
+        message { Golden(directory = dir, update = false).operations(spec(), facts = owner("billing")) }
+
+        val proposed = Files.readString(dir.resolve("operations/getOrder_new.json"))
+        proposed shouldContain "x-facts"
+        proposed shouldContain "billing"
+    }
+
+    @Test
+    fun `a changed fact fails, naming the endpoint and the fact`(@TempDir dir: Path) {
+        Golden(directory = dir, update = true).operations(spec(listOf(getOrder)), facts = owner("billing"))
+
+        val failure = message {
+            Golden(directory = dir, update = false).operations(spec(listOf(getOrder)), facts = owner("shipping"))
+        }
+
+        failure shouldContain "GET /orders"
+        failure shouldContain "owner"
+        failure shouldContain "billing"
+        failure shouldContain "shipping"
+    }
+
+    @Test
+    fun `facts sit beside groups`(@TempDir dir: Path) {
+        message {
+            Golden(directory = dir, update = false).operations(spec(), groupBy = byPath, facts = owner("billing"))
+        }
+
+        Files.readString(dir.resolve("operations/orders/getOrder_new.json")) shouldContain "x-facts"
+    }
+
     @Test
     fun `an optional parameter is not a break, so the golden moves and the test passes`(@TempDir dir: Path) {
         published(dir)

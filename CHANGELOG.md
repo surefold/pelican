@@ -35,6 +35,8 @@ one.
 
 - **`Golden.operations(api, groupBy = { … })`** files each operation under `operations/<group>/`, so a large API's
   goldens split by part. An endpoint removed from the spec fails in the group it was recorded in (spec 0111).
+- **`Golden.operations(api, facts = { … })`** records the service's own facts about each operation, such as its owner
+  or who may call it, under `x-facts` in the operation's file. Any change to a fact fails and names it (spec 0111).
 
 ### Changed
 
