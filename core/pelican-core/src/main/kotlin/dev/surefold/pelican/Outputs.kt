@@ -69,9 +69,6 @@ operator fun EmptyOutput.invoke(vararg values: HeaderValue): Outcome<Nothing, Un
 private const val MIN_STATUS = 100
 private const val MAX_STATUS = 599
 
-/** No entity may be sent with these, so nothing that carries one may declare them. */
-private const val NO_CONTENT = 204
-private const val NOT_MODIFIED = 304
 private const val LAST_INFORMATIONAL = 199
 
 /**
@@ -114,7 +111,7 @@ internal fun checkMediaType(mediaType: String) {
 
 /** 1xx, 204 and 304 are defined to have no entity; everything else may have one. */
 internal fun statusAllowsBody(status: Int): Boolean =
-    status > LAST_INFORMATIONAL && status != NO_CONTENT && status != NOT_MODIFIED
+    status > LAST_INFORMATIONAL && status != HttpStatus.NO_CONTENT && status != HttpStatus.NOT_MODIFIED
 
 class JsonOutput<T> @PublishedApi internal constructor(
     override val status: Int,

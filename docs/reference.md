@@ -12,7 +12,7 @@ Contents:
 
 - **Modules and backends:** [Modules](#modules), [The backend](#the-backend) (including [On Jetty](#on-jetty) and [On Gannet](#on-gannet)), [Choosing a JSON library](#choosing-a-json-library)
 - **Defining endpoints and inputs:** [Everything is a value](#everything-is-a-value), [Typechecked endpoints](#typechecked-endpoints), [Refined inputs](#refined-inputs), [More than one value](#more-than-one-value), [Cookies](#cookies), [Form bodies](#form-bodies), [Multipart uploads](#multipart-uploads)
-- **Responses and errors:** [Response headers](#response-headers), [Declared failures](#declared-failures), [More than one successful response](#more-than-one-successful-response), [One response, several renderings](#one-response-several-renderings), [Streaming](#a-whole-list-or-a-stream-of-one) (and the sections after it, through [Streaming behaviour](#streaming-behaviour)), [Errors](#errors-and-what-a-caller-is-told), [Limits and startup checks](#limits-and-startup-checks)
+- **Responses and errors:** [HTTP status codes](#http-status-codes), [Response headers](#response-headers), [Declared failures](#declared-failures), [More than one successful response](#more-than-one-successful-response), [One response, several renderings](#one-response-several-renderings), [Streaming](#a-whole-list-or-a-stream-of-one) (and the sections after it, through [Streaming behaviour](#streaming-behaviour)), [Errors](#errors-and-what-a-caller-is-told), [Limits and startup checks](#limits-and-startup-checks)
 - **Security and the service around the endpoints:** [Hiding an endpoint](#hiding-an-endpoint), [Security schemes](#security-schemes), [Who may call](#what-a-caller-may-do), [Sessions](#a-session-in-a-cookie), [Tenants](#whose-request-it-is), [Rate limits](#how-often-a-caller-may-call), [Signed webhooks](#a-webhook-that-proves-who-sent-it), [Idempotency keys](#a-request-sent-twice-answered-once), [Pages](#pages-beside-the-endpoints), [Filters](#filters), [Metrics](#metrics), [Health checks](#health-checks), [CORS](#cors)
 - **Documents and other readings:** [OpenAPI docs](#getting-the-openapi-docs), [Standalone JSON Schema](#a-schema-that-resolves-on-its-own) ([schemas.md](schemas.md)), [MCP tools](#tools-a-model-can-call) ([mcp.md](mcp.md)), [Webhooks](#webhooks-the-calls-the-service-sends)
 - **Generating code:** [The Gradle plugin](#the-gradle-plugin), [Client transports](#the-transport-a-generated-client-sends-with) ([generated-client.md](generated-client.md)), [Importing a document](#importing-an-openapi-document) ([importing.md](importing.md))
@@ -1356,6 +1356,17 @@ holds it. Two consequences follow, and both are enforced rather than hoped for:
 The size limit works the way it does for `rawBody()`: the streamed part is
 exempt, because nothing holds it whole. An upload larger than the limit is
 served; a *field* or a buffered part larger than what bounds it is a 413.
+
+## HTTP status codes
+
+**Unreleased.** Import `dev.surefold.pelican.HttpStatus` from `pelican-core`
+to use names such as `json<Order>(status = HttpStatus.CREATED)` or
+`errorJson<ApiError>(HttpStatus.NOT_FOUND, "No such order")`.
+
+Each name is an `Int` constant. You can still supply a number, including an
+unregistered code such as 419. The same checks apply to both forms.
+For example, `HttpStatus.NO_CONTENT` (204) works with `empty` and is rejected
+by `json` because a 204 response cannot carry a body.
 
 ## Response headers
 
@@ -6663,9 +6674,8 @@ document would otherwise be unverified.
 the plain one, with the deviations in `config/detekt/detekt.yml`. That file is
 written as a list of decisions: the rules turned off for wildcard imports and
 filenames are the same two `.editorconfig` disables, made for the same reason;
-HTTP status codes are exempt from `MagicNumber` because this library hands them
-to you as integers, and a private `NOT_FOUND` beside a public parameter taking
-`404` would read as though the two were different things.
+HTTP status codes are exempt from `MagicNumber` so callers can write status
+numbers directly.
 
 Two rules are off because the default answer is wrong for the one place here
 that trips it, and both are recorded where they are disabled: `InjectDispatcher`

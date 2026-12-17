@@ -10,6 +10,23 @@ class OutputDeclarationTest {
     data class Widget(val id: Long)
 
     @Test
+    fun `named statuses work wherever an output takes a status number`() {
+        empty(status = HttpStatus.EARLY_HINTS).status shouldBe 103
+        json<Widget>(status = HttpStatus.CREATED).status shouldBe 201
+        empty(status = HttpStatus.NO_CONTENT).status shouldBe 204
+        empty(status = HttpStatus.NOT_MODIFIED).status shouldBe 304
+        errorJson<Widget>(HttpStatus.NOT_FOUND, "Missing").status shouldBe 404
+        errorJson<Widget>(HttpStatus.TOO_MANY_REQUESTS, "Try later").status shouldBe 429
+        errorJson<Widget>(HttpStatus.SERVICE_UNAVAILABLE, "Offline").status shouldBe 503
+    }
+
+    @Test
+    fun `named statuses obey the same body and success rules as numbers`() {
+        shouldThrow<IllegalArgumentException> { json<Widget>(status = HttpStatus.NO_CONTENT) }
+        shouldThrow<IllegalArgumentException> { json<Widget>(status = HttpStatus.NOT_FOUND) }
+    }
+
+    @Test
     fun `a status outside the HTTP range is refused`() {
         shouldThrow<IllegalArgumentException> { json<Widget>(status = 700) }
             .message.orEmpty() shouldContain "run from 100 to 599"

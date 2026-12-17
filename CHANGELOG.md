@@ -33,6 +33,8 @@ one.
 
 ### Added
 
+- **`HttpStatus`** in `pelican-core` gives HTTP status codes names such as `HttpStatus.CREATED`
+  and `HttpStatus.NOT_FOUND`. All status parameters still accept integers (spec 0112).
 - **`Golden.operations(api, groupBy = { … })`** files each operation under `operations/<group>/`, so a large API's
   goldens split by part. An endpoint removed from the spec fails in the group it was recorded in (spec 0111).
 - **`Golden.operations(api, facts = { … })`** records the service's own facts about each operation, such as its owner
