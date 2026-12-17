@@ -33,7 +33,7 @@ unregistered statuses such as 419.
 
 ## Stack
 
-- [ ] **`spec-0112-http-status`** adds the constants, core API dump, declaration tests and reference.
+- [x] **`spec-0112-http-status`** ([#522](https://github.com/surefold/pelican/pull/522)) adds the constants, core API dump, declaration tests and reference.
       Done when named and numeric statuses obey the same declaration rules.
 
 ## Acceptance
