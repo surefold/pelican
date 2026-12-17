@@ -675,6 +675,70 @@ public final class dev/surefold/pelican/HttpScheme : dev/surefold/pelican/Securi
 	public final fun getScheme ()Ljava/lang/String;
 }
 
+public final class dev/surefold/pelican/HttpStatus {
+	public static final field ACCEPTED I
+	public static final field ALREADY_REPORTED I
+	public static final field BAD_GATEWAY I
+	public static final field BAD_REQUEST I
+	public static final field CONFLICT I
+	public static final field CONTENT_TOO_LARGE I
+	public static final field CONTINUE I
+	public static final field CREATED I
+	public static final field EARLY_HINTS I
+	public static final field EXPECTATION_FAILED I
+	public static final field FAILED_DEPENDENCY I
+	public static final field FORBIDDEN I
+	public static final field FOUND I
+	public static final field GATEWAY_TIMEOUT I
+	public static final field GONE I
+	public static final field HTTP_VERSION_NOT_SUPPORTED I
+	public static final field IM_USED I
+	public static final field INSTANCE Ldev/surefold/pelican/HttpStatus;
+	public static final field INSUFFICIENT_STORAGE I
+	public static final field INTERNAL_SERVER_ERROR I
+	public static final field LENGTH_REQUIRED I
+	public static final field LOCKED I
+	public static final field LOOP_DETECTED I
+	public static final field METHOD_NOT_ALLOWED I
+	public static final field MISDIRECTED_REQUEST I
+	public static final field MOVED_PERMANENTLY I
+	public static final field MULTIPLE_CHOICES I
+	public static final field MULTI_STATUS I
+	public static final field NETWORK_AUTHENTICATION_REQUIRED I
+	public static final field NON_AUTHORITATIVE_INFORMATION I
+	public static final field NOT_ACCEPTABLE I
+	public static final field NOT_FOUND I
+	public static final field NOT_IMPLEMENTED I
+	public static final field NOT_MODIFIED I
+	public static final field NO_CONTENT I
+	public static final field OK I
+	public static final field PARTIAL_CONTENT I
+	public static final field PAYMENT_REQUIRED I
+	public static final field PERMANENT_REDIRECT I
+	public static final field PRECONDITION_FAILED I
+	public static final field PRECONDITION_REQUIRED I
+	public static final field PROCESSING I
+	public static final field PROXY_AUTHENTICATION_REQUIRED I
+	public static final field RANGE_NOT_SATISFIABLE I
+	public static final field REQUEST_HEADER_FIELDS_TOO_LARGE I
+	public static final field REQUEST_TIMEOUT I
+	public static final field RESET_CONTENT I
+	public static final field SEE_OTHER I
+	public static final field SERVICE_UNAVAILABLE I
+	public static final field SWITCHING_PROTOCOLS I
+	public static final field TEMPORARY_REDIRECT I
+	public static final field TOO_EARLY I
+	public static final field TOO_MANY_REQUESTS I
+	public static final field UNAUTHORIZED I
+	public static final field UNAVAILABLE_FOR_LEGAL_REASONS I
+	public static final field UNPROCESSABLE_CONTENT I
+	public static final field UNSUPPORTED_MEDIA_TYPE I
+	public static final field UPGRADE_REQUIRED I
+	public static final field URI_TOO_LONG I
+	public static final field USE_PROXY I
+	public static final field VARIANT_ALSO_NEGOTIATES I
+}
+
 public final class dev/surefold/pelican/Idempotency {
 	public final fun getLease ()Ljava/time/Duration;
 	public final fun getStore ()Ldev/surefold/pelican/IdempotencyStore;
